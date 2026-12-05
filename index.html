@@ -601,7 +601,7 @@ footer .lk{display:flex;gap:18px}
       <div class="meters" id="meters"></div>
       <div class="body">
         <div class="steps">
-          <div class="step"><div class="n">01</div><h3>Descarga</h3><p>Te llega el zip al correo justo después de pagar.</p></div>
+          <div class="step"><div class="n">01</div><h3>Descarga</h3><p>Al pagar se abre la descarga del zip al momento.</p></div>
           <div class="step"><div class="n">02</div><h3>Doble clic</h3><p>Abres el .drfx, Resolve lo instala y lo reinicias.</p></div>
           <div class="step"><div class="n">03</div><h3>Arrastra</h3><p>Effects › Toolbox › carpeta «Manu CYG». Al timeline.</p></div>
         </div>
@@ -611,7 +611,7 @@ footer .lk{display:flex;gap:18px}
           <details><summary>¿Necesito saber Fusion?</summary><p>No. Arrastras el preset y lo cambias en el Inspector: texto, colores, fuente y velocidad. Si quieres ir más allá, se abre en Fusion.</p></details>
           <details><summary>¿Qué LUT uso con mi cámara?</summary><p>Rec709 para móvil o perfil normal. S-Log3 para Sony, V-Log para Panasonic y Apple Log para iPhone 15 Pro o posterior. Las de LOG ya convierten a Rec.709: van directas sobre el clip.</p></details>
           <details><summary>¿Puedo usarlos en vídeos para clientes?</summary><p>Sí, en todos tus vídeos, personales y comerciales, sin límite y sin citarme. Lo que no puedes es revender o compartir los archivos.</p></details>
-          <details><summary>¿Cómo los recibo?</summary><p>Al pagar te llega un correo con el enlace de descarga. Puedes volver a descargarlos cuando quieras.</p></details>
+          <details><summary>¿Cómo los recibo?</summary><p>Al pagar se abre directamente la página de descarga. Guarda ese enlace para volver a descargarlos cuando quieras; si lo pierdes, escríbeme por Instagram a @manu.cyg.</p></details>
           <details><summary>¿Necesito instalar fuentes?</summary><p>No. Los títulos usan fuentes que ya traen Mac y Windows, y puedes cambiarlas por las tuyas.</p></details>
           <details><summary>¿Y si tengo un problema?</summary><p>Escríbeme por Instagram a @manu.cyg y lo vemos.</p></details>
         </div>
@@ -668,15 +668,15 @@ footer .lk{display:flex;gap:18px}
 </nav>
 
 <script>
-/* ===== AJUSTES: precios y enlaces de pago (Lemon Squeezy) =====
+/* ===== AJUSTES: precios y enlaces de pago (Stripe) =====
    Pega el enlace de compra de cada producto. Mientras esté vacío, el botón avisa de que la tienda abre pronto. */
 const TIENDA = {
-  titulos:      { nombre:"Títulos Manu CYG",       precio:14.90, url:"" },
-  efectos:      { nombre:"Efectos Manu CYG",       precio:14.90, url:"" },
-  transiciones: { nombre:"Transiciones Manu CYG",  precio:14.90, url:"" },
-  luts:         { nombre:"LUTs Manu CYG",          precio:14.90, url:"" },
-  bodas:        { nombre:"Bodas Manu CYG",         precio:14.90, url:"" },
-  todo:         { nombre:"Pack Completo Manu CYG", precio:39.90, url:"" }
+  titulos:      { nombre:"Títulos Manu CYG",       precio:14.90, url:"https://buy.stripe.com/eVqcN7gNWcG6d9J7R057W00" },
+  efectos:      { nombre:"Efectos Manu CYG",       precio:14.90, url:"https://buy.stripe.com/28EdRbfJS21sc5F5IS57W01" },
+  transiciones: { nombre:"Transiciones Manu CYG",  precio:14.90, url:"https://buy.stripe.com/6oU8wRcxGdKa5Hhb3c57W02" },
+  luts:         { nombre:"LUTs Manu CYG",          precio:14.90, url:"https://buy.stripe.com/4gM9AVeFOcG69Xx7R057W03" },
+  bodas:        { nombre:"Bodas Manu CYG",         precio:14.90, url:"https://buy.stripe.com/8x2eVf7dm6hIc5F5IS57W04" },
+  todo:         { nombre:"Pack Completo Manu CYG", precio:39.90, url:"https://buy.stripe.com/eVq8wRcxG6hI3z94EO57W05" }
 };
 /* ============================================================= */
 
@@ -916,10 +916,8 @@ $$(".bcard video").forEach(v=>bvo.observe(v));
 /* ---------- Deliver (precios) ---------- */
 const JOB=[["titulos","T","var(--clipt)","80 títulos animados · karaoke, rótulos, contadores, elegantes y cinemáticos"],["efectos","FX","var(--clipfx)","50 efectos · glow, glitch, cámara, look y composición"],["transiciones","⇄","var(--clipv)","50 transiciones · zooms, barridos, giros 3D, glitch y luz"],["luts","LUT","#a8454a","50 LUTs · Rec709, S-Log3, V-Log y Apple Log + efecto"],["bodas","♡","#b8955a","39 piezas de boda · títulos, iconos que se dibujan, rótulos, marcos, 8 transiciones y 5 efectos"]];
 $("#jobs").innerHTML=JOB.map(([k,ic,col,d],i)=>`<div class="job"><div class="ic" style="background:${col}">${ic}</div><div><h3>Job ${i+1} · ${TIENDA[k].nombre}</h3><p>${d}</p></div><div class="pr">${eur(TIENDA[k].precio)}</div><a class="btn btn-ui buy" data-k="${k}">Comprar</a></div>`).join("");
-let lsOn=false;
-$$(".buy").forEach(b=>{const t=TIENDA[b.dataset.k];if(t.url){b.href=t.url;b.classList.add("lemonsqueezy-button");lsOn=true}
+$$(".buy").forEach(b=>{const t=TIENDA[b.dataset.k];if(t.url){b.href=t.url;b.target="_blank";b.rel="noopener"}
   else b.addEventListener("click",e=>{e.preventDefault();alert("La tienda abre muy pronto. Escríbeme por Instagram a @manu.cyg y te aviso.")})});
-if(lsOn){const s=document.createElement("script");s.src="https://app.lemonsqueezy.com/js/lemon.js";s.defer=true;document.body.appendChild(s)}
 
 /* ---------- bucle de animación ---------- */
 const meters=Array.from({length:4},()=>{const d=document.createElement("div");d.className="meter";d.innerHTML="<i></i>";$("#meters").appendChild(d);return{el:d.firstChild,v:.3}});
