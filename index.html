@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packs Manu CYG · 269 presets para DaVinci Resolve</title>
+<meta name="description" content="Títulos, efectos, transiciones, LUTs y un pack de bodas para DaVinci Resolve. 269 presets que se arrastran al timeline. Resolve gratis y Studio, Mac y Windows.">
+<meta property="og:title" content="Packs Manu CYG · 269 presets para DaVinci Resolve">
+<meta property="og:description" content="Títulos, efectos, transiciones y LUTs. Arrastras y listo.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#0e0e0f; --p1:#1b1b1d; --p2:#222225; --p3:#2a2a2e; --p4:#333338; --edge:#050505;
+  --txt:#d6d6d6; --dim:#8b8b90; --dim2:#5d5d63;
+  --acc:#f2793c; --cu:#d9a074; --cu2:#b9774a; --red:#ff3b30;
+  --clipv:#3d6f8f; --clipt:#7a4f9a; --clipa:#3f7d54; --clipfx:#9a6a2f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--page);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px) 0 0/32px 100%;z-index:-1}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:min(1280px,94vw);margin:0 auto}
+.mono{font-family:"JetBrains Mono",monospace}
+.cu{color:var(--cu)}
+h1,h2{font-family:Archivo,sans-serif;font-stretch:115%;letter-spacing:-.02em;line-height:1;color:#f2f2f2}
+h1{font-size:clamp(44px,7.2vw,104px);font-weight:900}
+h2{font-size:clamp(32px,4.6vw,60px);font-weight:850}
+.kick{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.kick i{width:8px;height:8px;border-radius:2px;background:var(--acc)}
+.lead{color:var(--dim);font-size:18px;max-width:640px;margin-top:16px}
+section{padding:110px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:8px;font-weight:700;font-size:15px;cursor:pointer;border:0;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-cu{background:linear-gradient(180deg,#f0c39d,var(--cu) 50%,var(--cu2));color:#1a0f08;box-shadow:0 8px 30px -10px rgba(217,160,116,.7),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-ui{background:var(--p4);border:1px solid var(--edge);color:#eee;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.btn-ui:hover{background:#3d3d43}
+
+/* barra superior tipo app */
+.tbar{position:fixed;inset:0 0 auto 0;height:52px;z-index:70;background:rgba(27,27,29,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--edge);display:flex;align-items:center;padding:0 18px;gap:16px}
+.lights{display:flex;gap:8px}.lights i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.tbar .logo img{height:18px;display:block}
+.tbar .proj{flex:1;text-align:center;font-size:13px;color:var(--dim)}
+.tbar .proj b{color:#eee;font-weight:600}
+.tbar .btn{padding:9px 16px;font-size:13px}
+@media(max-width:760px){.lights,.tbar .proj span{display:none}.tbar .proj{text-align:left}.tbar .logo img{height:15px}}
+@media(max-width:480px){.tbar .proj{display:none}.tbar{justify-content:space-between}}
+
+/* barra de páginas (abajo) */
+.pages{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;display:flex;gap:2px;padding:6px;background:rgba(28,28,30,.94);backdrop-filter:blur(16px);border:1px solid var(--edge);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05)}
+.pages a{width:76px;padding:7px 0 5px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:9px;color:var(--dim);font-size:10.5px;font-weight:500;transition:background .2s,color .2s}
+.pages a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pages a:hover{background:rgba(255,255,255,.05);color:#ddd}
+.pages a.on{color:#fff}.pages a.on svg{stroke:var(--acc)}
+@media(max-width:620px){.pages a{width:46px;font-size:0;gap:0;padding:9px 0}.pages{bottom:8px}}
+
+/* hero */
+.hero{padding:140px 0 30px;position:relative}
+.hero .top{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;margin-bottom:46px}
+@media(max-width:900px){.hero .top{grid-template-columns:1fr}}
+.hero h1 em{font-style:normal;color:var(--cu)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.specs{border:1px solid var(--edge);background:var(--p1);border-radius:10px;overflow:hidden;font-size:13px}
+.specs div{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #111}
+.specs div:last-child{border:0}
+.specs span{color:var(--dim)}.specs b{color:#eee;font-weight:600}
+
+/* ventana de app */
+.app{background:var(--edge);border:1px solid var(--edge);border-radius:12px;overflow:hidden;box-shadow:0 50px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04);display:grid;gap:1px}
+.app>*{background:var(--p1);min-width:0}
+.atop{display:flex;align-items:center;height:34px;padding:0 6px;background:var(--p2)!important;font-size:12px;color:var(--dim);gap:2px;overflow:hidden;white-space:nowrap}
+.atop .t{padding:0 12px;height:100%;display:flex;align-items:center;gap:6px}
+.atop .t.on{color:#eee}
+.atop .sp{flex:1}
+@media(max-width:560px){.atop .sp~*{display:none}.atop .t{padding:0 9px}.ruler span:nth-child(even),.ruler span:last-child{display:none}}
+.ph{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11.5px;color:var(--dim);border-bottom:1px solid var(--edge);background:var(--p2);white-space:nowrap;overflow:hidden}
+.ph b{color:#ddd;font-weight:600}
+
+/* biblioteca */
+.tree{font-size:12.5px;padding:6px 0;max-height:430px;overflow:auto}
+.tree div{padding:4px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#bdbdbd}
+.tree .d1{padding-left:24px}.tree .d2{padding-left:38px}.tree .d3{padding-left:52px}
+.tree .fold{color:var(--dim)}
+.tree .it{cursor:pointer;border-left:2px solid transparent}
+.tree .it:hover{background:rgba(255,255,255,.04)}
+.tree .it.on{background:rgba(242,121,60,.16);border-left-color:var(--acc);color:#fff}
+.tree .it:before{content:"T";display:inline-grid;place-items:center;width:15px;height:15px;border-radius:3px;background:var(--clipt);color:#fff;font-size:9px;font-weight:700;margin-right:8px;vertical-align:-2px}
+
+/* visor */
+.vbox{padding:12px;background:#151517!important;display:flex;flex-direction:column;gap:10px}
+.vw{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;container-type:inline-size;border:1px solid #000}
+.vw>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.tree .d4{padding-left:66px}
+.insp.vmode .grp:not(.vnote){opacity:.35;pointer-events:none}.insp .vnote{display:none}.insp.vmode .vnote{display:block}
+.vw>img,.vw>.ly{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.transport{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim)}
+.transport .ctr{display:flex;gap:4px}
+.transport button{width:30px;height:24px;border-radius:5px;background:var(--p3);border:1px solid var(--edge);cursor:pointer;display:grid;place-items:center;color:#ccc;font-size:11px}
+.transport button.on{color:var(--acc)}
+.tcode{font-family:"JetBrains Mono",monospace;color:#eee;font-size:13px;letter-spacing:.04em}
+
+/* inspector */
+.insp{font-size:12.5px}
+.insp .grp{padding:10px 12px;border-bottom:1px solid #111}
+.insp .gh{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;margin:7px 0}
+.row label{color:#a9a9ae}
+.fld{width:100%;height:26px;background:#121214;border:1px solid var(--edge);border-radius:4px;padding:0 8px;color:#eee;outline:none}
+.fld:focus{border-color:var(--acc)}
+select.fld{appearance:none;background:#121214 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 8px center;padding-right:24px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.sw{display:flex;gap:6px}
+.sw button{width:22px;height:22px;border-radius:4px;border:1px solid #000;cursor:pointer}
+.sw button.on{outline:2px solid #fff;outline-offset:1px}
+
+/* timeline */
+.tl{position:relative;font-size:11px;user-select:none}
+.ruler{height:26px;margin-left:86px;position:relative;border-bottom:1px solid var(--edge);background:var(--p2);font-family:"JetBrains Mono",monospace;color:var(--dim2);overflow:hidden}
+.ruler span{position:absolute;top:6px;transform:translateX(4px);white-space:nowrap}
+.ruler span:before{content:"";position:absolute;left:-4px;top:-6px;height:26px;border-left:1px solid #3a3a3f}
+.trk{display:flex;height:38px;border-bottom:1px solid #111}
+.trk .lab{width:86px;flex:none;background:var(--p2);display:flex;align-items:center;gap:8px;padding:0 10px;color:#bbb;border-right:1px solid var(--edge);font-weight:600}
+.trk .lab i{font-style:normal;color:var(--dim2);font-weight:400}
+.trk .lane{position:relative;flex:1;background:#161618}
+.clip{position:absolute;top:3px;bottom:3px;border-radius:4px;padding:4px 8px;font-size:11px;color:#fff;overflow:hidden;white-space:nowrap;border:1px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.clip.v{background:linear-gradient(180deg,#4a83a8,var(--clipv))}
+.clip.t{background:linear-gradient(180deg,#9466b8,var(--clipt))}
+.clip.a{background:linear-gradient(180deg,#4d9466,var(--clipa))}
+.clip.fx{background:linear-gradient(180deg,#b88340,var(--clipfx))}
+.clip.a svg{position:absolute;left:0;right:0;bottom:2px;width:100%;height:60%;opacity:.55}
+.clip.v .thumbs{position:absolute;inset:18px 0 0 0;background-size:auto 100%;background-repeat:repeat-x;opacity:.85}
+.phd{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid var(--red);z-index:5;pointer-events:none;left:86px}
+.phd:before{content:"";position:absolute;top:0;left:-7px;border:6px solid transparent;border-top:9px solid var(--red)}
+
+/* layout de la ventana Edit */
+.edit{grid-template-columns:230px minmax(0,1fr) 290px;grid-template-areas:"top top top" "lib view insp" "tl tl tl"}
+.edit .atop{grid-area:top}.edit .lib{grid-area:lib}.edit .vbox{grid-area:view}.edit .insp{grid-area:insp}.edit .tl{grid-area:tl}
+@media(max-width:1060px){.edit{grid-template-columns:200px minmax(0,1fr);grid-template-areas:"top top" "lib view" "insp insp" "tl tl"}}
+@media(max-width:700px){.edit{grid-template-columns:1fr;grid-template-areas:"top" "view" "lib" "insp" "tl"}.tree{max-height:190px}.ruler{margin-left:56px}.trk .lab{width:56px;padding:0 8px}.trk .lab i{display:none}.phd{left:56px}}
+
+/* títulos dentro del visor */
+.ttl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;color:#fff;--kc:#ff3b30}
+.ttl .ts{font-family:Arial,sans-serif;font-weight:700;font-size:4.4cqw;text-shadow:0 2px 12px rgba(0,0,0,.6);margin-bottom:.6cqw}
+.tsep{position:relative;font-size:12cqw;line-height:1;text-transform:uppercase;--o:0}
+.tsep span{position:relative;z-index:2}
+.tsep:before,.tsep:after{content:attr(data-t);position:absolute;inset:0;z-index:1;color:transparent;-webkit-text-stroke:.35cqw var(--kc);transform:translate(calc(var(--o)*.12cqw),calc(var(--o)*.12cqw))}
+.tsep:after{-webkit-text-stroke:.3cqw #fff;opacity:.55;transform:translate(calc(var(--o)*.24cqw),calc(var(--o)*.24cqw))}
+.tk{font-size:11cqw;line-height:1;font-style:italic;color:var(--kc);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.tp{font-size:13cqw;line-height:1;font-weight:900;text-transform:uppercase;-webkit-text-stroke:.25cqw #000;paint-order:stroke;text-shadow:.6cqw .6cqw 0 var(--kc)}
+.tt{font-size:6cqw;background:rgba(0,0,0,.55);padding:.6cqw 1.6cqw;border-radius:.6cqw;white-space:pre}
+.tt b{color:var(--kc);font-weight:400}
+.tkar{font-size:6.6cqw;font-weight:900;text-transform:uppercase;line-height:1.15;max-width:80%;text-shadow:0 .4cqw 0 rgba(0,0,0,.7)}
+.tkar span{display:inline-block;margin:0 .6cqw;transition:color .1s,transform .1s}
+.tn{font-size:12cqw;line-height:1;font-style:italic;color:#fff}
+.tcn{font-weight:900;font-size:15cqw;line-height:.9;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.tcn small{display:block;font-family:Arial;font-weight:700;font-size:3.4cqw;letter-spacing:.12em;text-transform:uppercase;margin-top:1cqw;color:#eee}
+.tcn .bar{width:34cqw;height:1.2cqw;background:rgba(255,255,255,.2);border-radius:1cqw;margin:1.6cqw auto 0;overflow:hidden}
+.tcn .bar i{display:block;height:100%;background:var(--kc)}
+
+/* COLOR */
+.color{grid-template-columns:250px minmax(0,1fr) 300px;grid-template-areas:"top top top" "gal view node" "gal scope wheels"}
+.color .atop{grid-area:top}.color .gal{grid-area:gal}.color .vbox{grid-area:view}.color .node{grid-area:node}.color .scope{grid-area:scope}.color .wheels{grid-area:wheels}
+@media(max-width:1100px){.color{grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"top top" "view node" "scope wheels" "gal gal"}}
+@media(max-width:760px){.color{grid-template-columns:1fr;grid-template-areas:"top" "view" "gal" "node" "scope" "wheels"}}
+@media(max-width:560px){#cvw .tag.r{top:auto;bottom:10px}}
+.stills{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px;max-height:600px;overflow:auto}
+@media(max-width:1100px){.stills{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));max-height:340px}}
+.still{cursor:pointer;border-radius:4px;overflow:hidden;background:#000;border:1px solid #000;outline:2px solid transparent;transition:outline-color .15s}
+.still canvas{display:block;width:100%;aspect-ratio:16/9}
+.still span{display:block;font-size:10.5px;padding:4px 6px;color:#bbb;background:var(--p2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.still span b{color:var(--dim);font-weight:400;margin-right:4px}
+.still.on{outline-color:var(--acc)}.still.on span{color:#fff}
+.tabs2{display:flex;gap:4px;flex-wrap:wrap}
+.tr2{flex-wrap:wrap;gap:8px}
+.tabs2 button{width:auto;height:24px;display:inline-block;flex:none;white-space:nowrap;background:var(--p3);border:1px solid var(--edge);border-radius:4px;padding:2px 9px;font-size:11px;color:#bbb;cursor:pointer}
+.tabs2 button.on{color:#fff;border-color:var(--acc)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.wipe{position:absolute;top:0;bottom:0;left:50%;width:0;border-left:2px solid #fff;cursor:ew-resize;z-index:3}
+.wipe:after{content:"";position:absolute;top:50%;left:-11px;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.35)}
+.vw .tag{position:absolute;top:10px;padding:3px 8px;border-radius:4px;background:rgba(0,0,0,.6);font-size:11px;font-family:"JetBrains Mono",monospace;z-index:4}
+.vw .tag.l{left:10px}.vw .tag.r{right:10px;color:var(--cu)}
+.vw.drag{cursor:ew-resize;touch-action:pan-y}
+.nodes{position:relative;height:150px;background:#151517;border-bottom:1px solid #111}
+.nodes svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;width:104px;height:64px;border-radius:6px;background:#2d2d32;border:1px solid #000;box-shadow:0 4px 10px rgba(0,0,0,.4);font-size:10.5px;overflow:hidden}
+.nd .nh{padding:3px 6px;background:#3a3a40;color:#ddd;display:flex;justify-content:space-between}
+.nd .nb{height:36px;margin:4px 6px;border-radius:3px;background:linear-gradient(90deg,#334,#655);}
+.nd.sel{border-color:var(--acc)}
+.scope{padding:0!important}
+.scope canvas{display:block;width:100%;height:180px;background:#0b0b0c}
+.wheels .wh{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 12px}
+.wheel{text-align:center;font-size:11px;color:var(--dim)}
+.wheel .c{position:relative;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 90deg,#d44,#d4d,#44d,#4dd,#4d4,#dd4,#d44);padding:5px;margin-bottom:6px}
+.wheel .c:before{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(#2a2a2e 0,#202024 70%)}
+.wheel .dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #fff;z-index:2;transition:left .5s cubic-bezier(.2,.8,.2,1),top .5s cubic-bezier(.2,.8,.2,1)}
+.wheel .val{font-family:"JetBrains Mono",monospace;font-size:10px;color:#aaa}
+
+/* FUSION */
+.fus{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"top top" "tools tools" "view insp" "graph insp"}
+.fus .atop{grid-area:top}.fus .tools{grid-area:tools}.fus .vbox{grid-area:view}.fus .insp{grid-area:insp}.fus .graph{grid-area:graph}
+@media(max-width:900px){.fus{grid-template-columns:1fr;grid-template-areas:"top" "tools" "view" "graph" "insp"}}
+.tools{display:flex;gap:4px;padding:6px 8px;overflow-x:auto;background:var(--p2)!important}
+.tools button{flex:none;height:30px;padding:0 12px;border-radius:5px;background:var(--p3);border:1px solid var(--edge);font-size:12px;color:#ccc;cursor:pointer;white-space:nowrap}
+.tools button:hover{background:var(--p4)}
+.tools button.on{border-color:var(--acc);color:#fff;background:#3b2c24}
+.graph{position:relative;height:170px;background:#141416!important;background-image:radial-gradient(#26262a 1px,transparent 1px)!important;background-size:18px 18px!important;overflow:hidden}
+.graph svg{position:absolute;inset:0;width:100%;height:100%}
+.fnode{position:absolute;top:50%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:5px;background:#2e2e33;border:1px solid #000;font-size:12px;color:#ddd;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.fnode.fx{background:#3d2a1f;border-color:var(--acc);color:#fff}
+.fnode:before,.fnode:after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#e2c14a;border:1px solid #000}
+.fnode:before{left:-5px}.fnode:after{right:-5px;background:#8fd18f}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats span{border:1px solid var(--edge);background:var(--p3);border-radius:4px;padding:3px 8px;font-size:11.5px;color:#bbb}
+.cats span b{color:#fff;font-weight:600}
+details.list summary{cursor:pointer;color:var(--cu);font-size:12.5px;padding:8px 0;list-style:none}
+details.list summary::-webkit-details-marker{display:none}
+.names{columns:2 120px;column-gap:16px;font-size:12px;color:#aaa;padding-bottom:8px}
+.names li{list-style:none;break-inside:avoid;padding:2px 0}
+.names li b{color:var(--dim2);font-family:"JetBrains Mono",monospace;font-weight:400;font-size:10.5px;margin-right:6px}
+.fxv .r,.fxv .g,.fxv .b,.fxv .glow,.fxv .scan,.fxv .grain,.fxv .vig{display:none}
+.fxv .r{filter:url(#onlyR);mix-blend-mode:screen}.fxv .g{filter:url(#onlyG);mix-blend-mode:screen}.fxv .b{filter:url(#onlyB);mix-blend-mode:screen}
+.fxv .glow{mix-blend-mode:screen;filter:blur(1.6cqw) brightness(1.5) saturate(1.3);opacity:.85}
+.fxv .scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);mix-blend-mode:multiply}
+.fxv .vig{background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.9) 100%)}
+.fxv .grain{opacity:.35;mix-blend-mode:overlay;background-size:256px 256px}
+.fxv .lbl{position:absolute;left:10px;bottom:10px;font-size:11px;font-family:"JetBrains Mono",monospace;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:4px;z-index:5}
+
+/* CUT */
+.cut{grid-template-columns:240px minmax(0,1fr);grid-template-areas:"top top" "lib view" "tl tl"}
+.cut .atop{grid-area:top}.cut .lib{grid-area:lib}.cut .vbox{grid-area:view}.cut .tl{grid-area:tl}
+@media(max-width:760px){.cut{grid-template-columns:1fr;grid-template-areas:"top" "view" "lib" "tl"}}
+.cut .tree .it:before{content:"⇄";background:var(--clipfx)}
+.trv{perspective:1200px}
+.trv .ly{will-change:transform,filter,opacity}
+#flash{background:#fff;opacity:0}
+#leak{background:radial-gradient(60% 80% at 30% 50%,rgba(255,170,80,.95),rgba(255,80,40,.5) 40%,transparent 70%);mix-blend-mode:screen;opacity:0}
+
+/* DELIVER */
+.dlv{grid-template-columns:320px minmax(0,1fr);grid-template-areas:"top top" "set queue"}
+.dlv .atop{grid-area:top}.dlv .set{grid-area:set}.dlv .queue{grid-area:queue}
+@media(max-width:860px){.dlv{grid-template-columns:1fr;grid-template-areas:"top" "queue" "set"}.queue{display:flex;flex-direction:column}.queue .renderall{order:-1}.queue .ph{order:-2}}
+.set .grp{padding:14px}
+.set .opt{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #111;font-size:13px}
+.set .opt span{color:var(--dim)}.set .opt b{color:#eee;font-weight:600;text-align:right}
+.job{display:grid;grid-template-columns:56px 1fr auto auto;gap:16px;align-items:center;padding:16px;border-bottom:1px solid #111}
+.job .ic{width:56px;height:40px;border-radius:5px;display:grid;place-items:center;font-weight:800;font-family:Archivo;font-stretch:120%;color:#fff;font-size:15px}
+.job h3{font-size:16px;color:#f0f0f0;font-weight:700}
+.job p{font-size:12.5px;color:var(--dim)}
+.job .pr{font-family:Archivo;font-stretch:115%;font-weight:850;font-size:24px;color:#fff;white-space:nowrap}
+@media(max-width:560px){.job{grid-template-columns:44px 1fr;gap:10px}.job .ic{width:44px}.job .pr,.job .btn{grid-column:2}.job .btn{justify-self:start}}
+.renderall{margin:18px;border-radius:12px;padding:2px;background:linear-gradient(120deg,#f0c39d,var(--cu2),#4a2f1d,var(--cu))}
+.renderall .in{border-radius:10px;background:radial-gradient(120% 160% at 0 0,#2d2018,#141010 60%);padding:26px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+@media(max-width:700px){.renderall .in{grid-template-columns:minmax(0,1fr);padding:20px}.renderall .in>*{min-width:0}.renderall h3{font-size:26px}.renderall .big{font-size:clamp(38px,12vw,52px);white-space:normal}.renderall .big s{display:block;margin:6px 0 0;font-size:17px}.renderall .btn{width:100%;max-width:100%;justify-content:center}}
+.renderall h3{font-family:Archivo;font-stretch:115%;font-size:30px;font-weight:900;color:#fff;line-height:1.05}
+.renderall p{color:var(--dim);margin-top:6px}
+.renderall .big{font-family:Archivo;font-stretch:120%;font-weight:900;font-size:58px;color:#fff;line-height:1;white-space:nowrap}
+.renderall .big s{font-size:20px;color:var(--dim);font-weight:500;margin-left:8px}
+.renderall .save{color:var(--cu);font-weight:700;margin:4px 0 14px;font-size:14px}
+.prog{height:4px;background:#111;border-radius:4px;overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--cu))}
+.secure{font-size:12px;color:var(--dim);margin-top:10px}
+
+/* FAIRLIGHT */
+.fair{grid-template-columns:120px minmax(0,1fr);grid-template-areas:"top top" "meters body"}
+.fair .atop{grid-area:top}.fair .meters{grid-area:meters}.fair .body{grid-area:body}
+@media(max-width:760px){.fair{grid-template-columns:1fr;grid-template-areas:"top" "body"}.fair .meters{display:none!important}}
+.meters{display:flex;gap:10px;justify-content:center;padding:20px 0!important;background:#141416!important}
+.meter{width:14px;background:#0a0a0b;border:1px solid #000;border-radius:3px;position:relative;overflow:hidden}
+.meter i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#3fbf5f 0,#3fbf5f 60%,#e8c547 80%,#ef4b3c 100%);background-size:100% 420px;background-position:bottom;height:40%}
+.body{padding:28px!important}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}.body{padding:18px!important}}
+.step{background:var(--p2);border:1px solid var(--edge);border-radius:8px;padding:18px}
+.step .n{font-family:"JetBrains Mono",monospace;color:var(--acc);font-size:12px}
+.step h3{font-size:18px;color:#f0f0f0;margin:6px 0 4px}
+.step p{color:var(--dim);font-size:14px}
+.compat{margin:16px 0 30px}
+.faq details{border-bottom:1px solid #111}
+.faq summary{cursor:pointer;padding:15px 0;font-weight:600;color:#eee;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--acc);font-size:20px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--dim);padding:0 0 16px;max-width:760px}
+
+/* sobre mí y cierre */
+.about{padding-top:130px}
+.about-q{font-size:clamp(40px,6vw,84px)}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;margin-top:40px}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-big{font-family:Archivo,sans-serif;font-stretch:120%;font-weight:900;font-size:clamp(64px,11vw,170px);line-height:.9;letter-spacing:-.03em;color:#f2f2f2}
+.about-lead{font-size:clamp(20px,2vw,26px);color:#d8d8d8;margin-top:26px;max-width:720px;line-height:1.4}
+.about-lead b{color:var(--cu);font-weight:600}
+.about-p{color:var(--dim);font-size:18px;margin-top:16px;max-width:680px}
+.logo-big{position:relative;border:1px solid var(--edge);background:radial-gradient(80% 120% at 50% 0,#2a1d14,#121011);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;padding:40px;overflow:hidden}
+.logo-big img{width:100%;max-width:440px}
+.logo-big span{position:absolute;left:18px;top:14px;font-size:11px;color:var(--dim);letter-spacing:.12em}
+.logo-big:before,.logo-big:after{content:"";position:absolute;width:28px;height:28px;border-color:rgba(243,230,216,.5);border-style:solid}
+.logo-big:before{right:14px;top:14px;border-width:2px 2px 0 0}.logo-big:after{left:14px;bottom:14px;border-width:0 0 2px 2px}
+.about-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+@media(max-width:1000px){.about-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.about-cards{grid-template-columns:1fr}}
+.acard{background:var(--p1);border:1px solid var(--edge);border-radius:10px;padding:22px}
+.acard .n{color:var(--acc);font-size:12px}
+.acard h3{font-family:Archivo;font-stretch:112%;font-size:21px;color:#f0f0f0;margin:8px 0 6px}
+.acard p{color:var(--dim);font-size:14.5px}
+.final{text-align:center;padding:120px 0 80px}
+.final h2{font-size:clamp(40px,6.5vw,88px)}
+footer{border-top:1px solid #1a1a1c;padding:30px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer img{height:15px}
+footer .lk{display:flex;gap:18px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim);font-size:12px;font-family:"JetBrains Mono",monospace;background:#000;z-index:6}
+
+/* bodas */
+.bgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bcard{background:#121214;border:1px solid #26262a;border-radius:10px;overflow:hidden}
+.bcard video{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;background:#0b0b0c}
+.bcard span{display:block;padding:9px 12px;font-size:12.5px;color:#c9c9c9}
+.bfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:18px}
+.bfoot details{flex:1;min-width:260px}
+@media(max-width:800px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bcard span{font-size:11.5px;padding:7px 9px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="onlyR"><feColorMatrix values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+  <filter id="onlyG"><feColorMatrix values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+  <filter id="onlyB"><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+</svg>
+
+<div class="tbar">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <a href="#media" class="logo"><img src="img/logo.png" alt="Manu CYG"></a>
+  <div class="proj"><span>Proyecto: </span><b>Packs Manu CYG</b></div>
+  <a href="#deliver" class="btn btn-cu">Comprar · <span data-p="todo"></span></a>
+</div>
+
+<!-- MEDIA + EDIT -->
+<header class="hero" id="media">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kick rv"><i></i>Packs para DaVinci Resolve</div>
+        <h1 class="rv">269 presets.<br>Arrastras <em>y listo.</em></h1>
+        <p class="lead rv">Títulos, efectos, transiciones, LUTs y un pack de bodas que hice para mis vídeos. Los sueltas en el timeline y se animan solos, duren lo que duren.</p>
+        <div class="ctas rv">
+          <a href="#deliver" class="btn btn-cu">Ver los packs →</a>
+          <a href="#color" class="btn btn-ui">Probar las LUTs aquí</a>
+        </div>
+      </div>
+      <div class="specs rv">
+        <div><span>Presets</span><b>269 en 5 packs</b></div>
+        <div><span>DaVinci Resolve</span><b>18, 19, 20 y 21</b></div>
+        <div><span>Versión</span><b>Gratis y Studio</b></div>
+        <div><span>Sistema</span><b>macOS y Windows</b></div>
+        <div><span>Licencia</span><b>Uso comercial incluido</b></div>
+        <div><span>Entrega</span><b>Descarga al momento</b></div>
+      </div>
+    </div>
+
+    <div class="app edit rv" id="edit">
+      <div class="atop"><span class="t on">▤ Effects</span><span class="t">Edit Index</span><span class="t">Sound Library</span><span class="sp"></span><span class="t">Timeline 1</span></div>
+      <div class="lib">
+        <div class="ph"><b>Effects</b><span>Toca un título</span></div>
+        <div class="tree" id="ttree">
+          <div class="fold">▾ Toolbox</div>
+          <div class="fold d1">▸ Video Transitions</div>
+          <div class="fold d1">▾ Titles</div>
+          <div class="fold d2">▾ Titulos Manu CYG</div>
+        </div>
+      </div>
+      <div class="vbox">
+        <div class="transport"><span>Título · <b style="color:#ddd" id="vname">Borde Separado</b></span><span>Fit ▾</span></div>
+        <div class="vw" id="ev"><img alt="" id="evbg" src="img/fondo-titulos.jpg"><video id="evid" muted playsinline loop preload="none"></video><div class="ttl" id="ttl"></div></div>
+        <div class="transport">
+          <span class="tcode" id="etc">01:00:00:00</span>
+          <div class="ctr"><button title="Al principio" id="ebeg">⏮</button><button title="Reproducir / pausa" id="eplay" class="on">❚❚</button><button title="Bucle" class="on">⟲</button></div>
+          <span>24 fps</span>
+        </div>
+      </div>
+      <div class="insp" id="einsp">
+        <div class="ph"><b>Inspector</b><span>Video · <span style="color:#eee">Title</span> · Settings</span></div>
+        <div class="grp"><div class="gh">Texto · cámbialo</div>
+          <div class="row"><label>Frase</label><input class="fld" id="iSmall" maxlength="28"></div>
+          <div class="row"><label>Palabra clave</label><input class="fld" id="iKey" maxlength="14"></div>
+          <div class="row"><label>Fuente</label><select class="fld" id="iFont"><option>Impact</option><option>Arial</option><option>Georgia</option><option>Courier New</option></select></div>
+          <div class="row"><label>Color clave</label><div class="sw" id="iCol"></div></div>
+        </div>
+        <div class="grp"><div class="gh">Animación</div>
+          <div class="row"><label>Curva</label><select class="fld" id="iCurve"><option value="elastica">Elástica</option><option value="suave">Suave</option><option value="rebote">Rebote</option></select></div>
+          <div class="row"><label>Entrada</label><input type="range" id="iDur" min="0.2" max="1.4" step="0.05" value="0.6"></div>
+          <div class="row"><label>Animar salida</label><select class="fld" id="iOut"><option value="1">Sí</option><option value="0">No</option></select></div>
+        </div>
+        <div class="grp" style="border:0;color:var(--dim);font-size:12px">En Resolve se cambia igual: todo en el Inspector, sin abrir Fusion.</div>
+        <div class="grp vnote" style="border:0;font-size:12.5px;color:#ddd">Este es el título de verdad, renderizado en DaVinci Resolve. En Resolve cambias el texto, la fuente y los colores en el Inspector.</div>
+      </div>
+      <div class="tl" id="etl">
+        <div class="ruler" id="eruler"></div>
+        <div class="trk"><div class="lab">V2 <i>Títulos</i></div><div class="lane"><div class="clip t" id="eclipT" style="left:16.6%;width:66.6%">Borde Separado</div></div></div>
+        <div class="trk"><div class="lab">V1 <i>Vídeo</i></div><div class="lane"><div class="clip v" style="left:0;width:100%">Plano_A001.mov<div class="thumbs" id="ethumbs" style="background-image:url(img/fondo-titulos.jpg)"></div></div></div></div>
+        <div class="trk"><div class="lab">A1 <i>Audio</i></div><div class="lane"><div class="clip a" style="left:0;width:100%">Voz.wav<svg viewBox="0 0 400 20" preserveAspectRatio="none" class="wave"></svg></div></div></div>
+        <div class="phd" id="ephd"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- COLOR -->
+<section id="color">
+  <div class="wrap">
+    <div class="shead">
+      <div><div class="kick rv"><i></i>Página Color · LUTs Manu CYG</div>
+      <h2 class="rv">50 LUTs. <span class="cu">Pruébalas aquí.</span></h2></div>
+      <p class="lead rv" style="max-width:500px">Elige tu cámara y una LUT, y arrastra la línea. A la izquierda, la imagen en LOG, tal como sale de la cámara. A la derecha, con la LUT del pack aplicada de verdad.</p>
+    </div>
+    <div class="app color rv">
+      <div class="atop"><span class="t on">◐ Gallery</span><span class="t">LUTs</span><span class="t">Nodes</span><span class="sp"></span><span class="t" id="cTop">01 Naranja y Verde Azulado</span></div>
+      <div class="gal"><div class="ph"><b>Gallery</b><span>50 LUTs</span></div><div class="stills" id="stills"></div></div>
+      <div class="vbox">
+        <div class="transport tr2"><div class="tabs2" id="camT"><button data-c="rec709">Rec709</button><button data-c="slog3" class="on">S-Log3</button><button data-c="vlog">V-Log</button><button data-c="applelog">Apple Log</button></div><div class="tabs2" id="srcT"><button class="on" data-s="retrato">Retrato</button><button data-s="playa">Playa</button></div></div>
+        <div class="vw drag" id="cvw"><canvas id="cv" width="960" height="540"></canvas><div class="wipe" id="wipe"></div><span class="tag l" id="cTagL">Antes · S-Log3 (LOG)</span><span class="tag r" id="cTag">01 · Naranja y Verde Azulado</span><div class="load" id="cload">Cargando LUTs…</div></div>
+        <div class="transport"><span class="tcode">01:00:12:08</span><span id="cGam">S-Gamut3.Cine / S-Log3 → Rec709</span></div>
+      </div>
+      <div class="node">
+        <div class="ph"><b>Nodes</b><span>Clip</span></div>
+        <div class="nodes"><svg viewBox="0 0 300 150" preserveAspectRatio="none"><path d="M0 75 L8 75" stroke="#7d7d85" stroke-width="1.5"/><path d="M112 75 L140 75" stroke="#7d7d85" fill="none" stroke-width="1.5"/><path d="M244 75 L300 75" stroke="#7d7d85" stroke-width="1.5"/></svg>
+          <div class="nd" style="left:20%;top:50%;transform:translate(-50%,-50%)"><div class="nh"><span>01</span><span id="nh1">S-Log3</span></div><div class="nb" id="nb1"></div></div>
+          <div class="nd sel" style="left:64%;top:50%;transform:translate(-50%,-50%)"><div class="nh"><span>02</span><span>LUT</span></div><div class="nb" id="nb2"></div></div>
+        </div>
+        <div class="insp">
+          <div class="grp"><div class="gh">LUT</div>
+            <div style="font-weight:700;color:#fff;font-size:15px" id="cName">Naranja y Verde Azulado</div>
+            <div class="row"><label>Intensidad</label><input type="range" id="cMix" min="0" max="1" step="0.01" value="1"></div>
+          </div>
+          <div class="grp" style="border:0"><div class="gh">Cada LUT, en 4 versiones</div>
+            <p style="color:var(--dim);font-size:12.5px"><b style="color:#eee">Rec709</b> para móvil y vídeo normal. <b style="color:#eee">S-Log3</b> (Sony), <b style="color:#eee">V-Log</b> (Panasonic) y <b style="color:#eee">Apple Log</b> (iPhone) pasan el LOG a Rec709 y aplican el color en un solo paso.</p>
+            <p style="color:var(--dim);font-size:12px;margin-top:10px">Y cada LUT también como efecto para arrastrar al clip, con intensidad, exposición, saturación y viñeta.</p>
+            <p style="color:var(--dim2);font-size:11px;margin-top:10px">La foto de prueba se ha pasado a cada LOG con las fórmulas oficiales de cada cámara.</p>
+          </div>
+        </div>
+      </div>
+      <div class="scope"><div class="ph"><b>Scopes</b><span>Parade RGB</span></div><canvas id="scope" width="720" height="200"></canvas></div>
+      <div class="wheels"><div class="ph"><b>Primaries</b><span>Lo que hace la LUT</span></div><div class="wh" id="wheels"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUSION -->
+<section id="fusion">
+  <div class="wrap">
+    <div class="shead">
+      <div><div class="kick rv"><i></i>Página Fusion · Efectos Manu CYG</div>
+      <h2 class="rv">50 efectos. <span class="cu">Glow, glitch y golpes.</span></h2></div>
+      <p class="lead rv" style="max-width:480px">Se arrastran encima del clip. Por dentro son nodos de Fusion, pero no hace falta tocarlos.</p>
+    </div>
+    <div class="app fus rv">
+      <div class="atop"><span class="t on">◇ Effects</span><span class="t">Nodes</span><span class="t">Spline</span><span class="sp"></span><span class="t">Composition 1</span></div>
+      <div class="tools" id="ftools"></div>
+      <div class="vbox">
+        <div class="vw fxv" id="fv"><img class="ly base" alt="" src="img/fondo-efectos.jpg"><img class="ly glow" alt="" src="img/fondo-efectos.jpg"><img class="ly r" alt="" src="img/fondo-efectos.jpg"><img class="ly g" alt="" src="img/fondo-efectos.jpg"><img class="ly b" alt="" src="img/fondo-efectos.jpg"><div class="ly scan"></div><div class="ly grain"></div><div class="ly vig"></div><span class="lbl" id="flbl">MediaOut1</span></div>
+      </div>
+      <div class="graph"><svg viewBox="0 0 1000 170" preserveAspectRatio="none"><path d="M200 85 L420 85" stroke="#8fd18f" stroke-width="2" fill="none"/><path d="M580 85 L800 85" stroke="#8fd18f" stroke-width="2" fill="none"/></svg>
+        <div class="fnode" style="left:15%">MediaIn1</div>
+        <div class="fnode fx" style="left:50%" id="fnode">Glow Suave</div>
+        <div class="fnode" style="left:85%">MediaOut1</div>
+      </div>
+      <div class="insp">
+        <div class="ph"><b>Inspector</b><span>Efectos Manu CYG</span></div>
+        <div class="grp"><div class="gh">50 efectos en 5 grupos</div>
+          <div class="cats"><span><b>Glow</b> 10</span><span><b>Glitch</b> 10</span><span><b>Cámara y lente</b> 10</span><span><b>Look y color</b> 10</span><span><b>Composición</b> 10</span></div>
+        </div>
+        <div class="grp"><div class="gh">Cada efecto trae</div>
+          <div class="row"><label>Intensidad</label><input type="range" value="70" disabled></div>
+          <div class="row"><label>Duración</label><input type="range" value="40" disabled></div>
+          <div class="row"><label>Color</label><div class="sw"><button style="background:#d9a074" disabled></button><button style="background:#ff3b30" disabled></button><button style="background:#3fa9f5" disabled></button></div></div>
+        </div>
+        <div class="grp" style="border:0"><details class="list"><summary>Ver los 50 efectos ▾</summary><ul class="names" id="nEf"></ul></details></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUT -->
+<section id="cut">
+  <div class="wrap">
+    <div class="shead">
+      <div><div class="kick rv"><i></i>Página Cut · Transiciones Manu CYG</div>
+      <h2 class="rv">50 transiciones. <span class="cu">Cortes que pegan.</span></h2></div>
+      <p class="lead rv" style="max-width:480px">Las sueltas en el corte entre dos clips. Duran lo que tú les des en el timeline.</p>
+    </div>
+    <div class="app cut rv">
+      <div class="atop"><span class="t on">⇄ Transitions</span><span class="t">Titles</span><span class="t">Effects</span><span class="sp"></span><span class="t">Timeline 1</span></div>
+      <div class="lib"><div class="ph"><b>Video Transitions</b><span>Toca una</span></div><div class="tree" id="ctree"></div>
+        <div style="padding:6px 12px 12px"><details class="list"><summary>Ver las 50 transiciones ▾</summary><ul class="names" id="nTr"></ul></details></div></div>
+      <div class="vbox">
+        <div class="transport"><span>Transición · <b style="color:#ddd" id="cutName">Zoom Golpe + Flash</b></span><span>Fit ▾</span></div>
+        <div class="vw trv" id="tv"><img class="ly" id="ca" alt="" src="img/fondo-corte-a.jpg"><img class="ly" id="cb" alt="" src="img/fondo-corte-b.jpg"><div class="ly" id="leak"></div><div class="ly" id="flash"></div></div>
+        <div class="transport"><span class="tcode" id="ctc">01:00:00:00</span><span>24 fps</span></div>
+      </div>
+      <div class="tl" id="ctl">
+        <div class="ruler" id="cruler"></div>
+        <div class="trk"><div class="lab">V1 <i>Vídeo</i></div><div class="lane"><div class="clip v" style="left:0;width:50%">Plano_A.mov<div class="thumbs" id="cthA" style="background-image:url(img/fondo-corte-a.jpg)"></div></div><div class="clip v" style="left:50%;width:50%">Plano_B.mov<div class="thumbs" id="cthB" style="background-image:url(img/fondo-corte-b.jpg)"></div></div><div class="clip fx" id="ctrclip" style="left:41%;width:18%;top:8px;bottom:8px;z-index:2;text-align:center;font-weight:600"></div></div></div>
+        <div class="trk"><div class="lab">A1 <i>Audio</i></div><div class="lane"><div class="clip a" style="left:0;width:100%">Música.wav<svg viewBox="0 0 400 20" preserveAspectRatio="none" class="wave"></svg></div></div></div>
+        <div class="phd" id="cphd"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BODAS -->
+<section id="bodas">
+  <div class="wrap">
+    <div class="shead">
+      <div><div class="kick rv"><i></i>Nuevo · Bodas Manu CYG</div>
+      <h2 class="rv">39 piezas para bodas. <span class="cu">Hechas desde cero.</span></h2></div>
+      <p class="lead rv" style="max-width:480px">Títulos, iconos que se dibujan solos, rótulos, marcos, 8 transiciones suaves y 5 efectos. Cambias nombres, fecha y color en el Inspector.</p>
+    </div>
+    <div class="bgrid rv">
+      <div class="bcard"><video muted playsinline loop preload="none" data-src="bodas/b01.mp4"></video><span>Nombres de la Pareja</span></div>
+      <div class="bcard"><video muted playsinline loop preload="none" data-src="bodas/b03.mp4"></video><span>Sí, Quiero</span></div>
+      <div class="bcard"><video muted playsinline loop preload="none" data-src="bodas/b06.mp4"></video><span>Monograma</span></div>
+      <div class="bcard"><video muted playsinline loop preload="none" data-src="bodas/b12.mp4"></video><span>Icono Corazón</span></div>
+      <div class="bcard"><video muted playsinline loop preload="none" data-src="bodas/f04.mp4"></video><span>Polvo de Luz (efecto)</span></div>
+      <div class="bcard"><video muted playsinline loop preload="none" data-src="bodas/b16.mp4"></video><span>Icono Calendario</span></div>
+      <div class="bcard"><video muted playsinline loop preload="none" data-src="bodas/b19.mp4"></video><span>Rótulo Nombre</span></div>
+      <div class="bcard"><video muted playsinline loop preload="none" data-src="bodas/b26.mp4"></video><span>Marco Arco</span></div>
+    </div>
+    <div class="bfoot rv">
+      <details class="list"><summary>Ver las 39 piezas ▾</summary><ul class="names"><li>Nombres de la Pareja</li><li>Fecha Elegante</li><li>Sí, Quiero</li><li>Capítulo</li><li>Save the Date</li><li>Monograma</li><li>Gracias</li><li>Lugar y Hora</li><li>Votos</li><li>Nuestra Historia</li><li>Icono Anillos</li><li>Icono Corazón</li><li>Icono Copas</li><li>Icono Ubicación</li><li>Icono Reloj</li><li>Icono Calendario</li><li>Icono Sobre</li><li>Icono Destellos</li><li>Rótulo Nombre</li><li>Rótulo Línea Vertical</li><li>Rótulo Banda Suave</li><li>Rótulo Centrado</li><li>Marco Fino Doble</li><li>Marco Esquinas</li><li>Viñeta Suave</li><li>Marco Arco</li><li>Fundido a Blanco Suave</li><li>Destello de Luz</li><li>Desenfoque Soñado</li><li>Fundido con Zoom Suave</li><li>Corazón (transición)</li><li>Barrido Dorado</li><li>Fundido por Luces</li><li>Deslizamiento Suave</li><li>Desenfoque Soñado (efecto)</li><li>Luz Difusa</li><li>Película</li><li>Polvo de Luz</li><li>Retoque de Piel</li></ul></details>
+      <a href="#deliver" class="btn btn-cu">Bodas Manu CYG · <span id="bodasP"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVER -->
+<section id="deliver">
+  <div class="wrap">
+    <div class="shead">
+      <div><div class="kick rv"><i></i>Página Deliver · Precios</div>
+      <h2 class="rv">Un pago. <span class="cu">Tuyos para siempre.</span></h2></div>
+      <p class="lead rv" style="max-width:480px">Pagas una vez y te llega la descarga al momento. Coge un pack o llévate los cinco.</p>
+    </div>
+    <div class="app dlv rv">
+      <div class="atop"><span class="t on">⇪ Render Settings</span><span class="sp"></span><span class="t">Render Queue</span></div>
+      <div class="set">
+        <div class="ph"><b>Render Settings</b><span>Lo que te llevas</span></div>
+        <div class="grp">
+          <div class="opt"><span>Formato</span><b>.drfx (doble clic)</b></div>
+          <div class="opt"><span>LUTs</span><b>.cube · 4 versiones</b></div>
+          <div class="opt"><span>Resolve</span><b>18 o más nuevo</b></div>
+          <div class="opt"><span>Versión</span><b>Gratis y Studio</b></div>
+          <div class="opt"><span>Sistema</span><b>Mac y Windows</b></div>
+          <div class="opt"><span>Instrucciones</span><b>Español e inglés</b></div>
+          <div class="opt"><span>Licencia</span><b>Personal y comercial</b></div>
+          <div class="opt" style="border:0"><span>Pago</span><b>Tarjeta, Apple Pay, PayPal</b></div>
+        </div>
+      </div>
+      <div class="queue">
+        <div class="ph"><b>Render Queue</b><span>6 jobs</span></div>
+        <div id="jobs"></div>
+        <div class="renderall">
+          <div class="in">
+            <div>
+              <div class="kick" style="margin-bottom:8px"><i></i>Render All · mejor precio</div>
+              <h3>Pack Completo Manu CYG</h3>
+              <p>Los cinco packs: 80 títulos, 50 efectos, 50 transiciones, 50 LUTs y 39 piezas de boda.</p>
+              <div class="prog"><i></i></div>
+            </div>
+            <div>
+              <div class="big"><span data-p="todo"></span><s data-p="suma"></s></div>
+              <div class="save">Ahorras <span data-p="ahorro"></span></div>
+              <a class="btn btn-cu buy" data-k="todo" style="width:100%">Render All · comprar todo</a>
+              <div class="secure">Pago seguro · IVA incluido</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAIRLIGHT -->
+<section id="fairlight">
+  <div class="wrap">
+    <div class="shead">
+      <div><div class="kick rv"><i></i>Página Fairlight · Instalación y dudas</div>
+      <h2 class="rv">Instalado en <span class="cu">un minuto.</span></h2></div>
+    </div>
+    <div class="app fair rv">
+      <div class="atop"><span class="t on">♫ Mixer</span><span class="t">Meters</span><span class="sp"></span><span class="t">Ayuda</span></div>
+      <div class="meters" id="meters"></div>
+      <div class="body">
+        <div class="steps">
+          <div class="step"><div class="n">01</div><h3>Descarga</h3><p>Te llega el zip al correo justo después de pagar.</p></div>
+          <div class="step"><div class="n">02</div><h3>Doble clic</h3><p>Abres el .drfx, Resolve lo instala y lo reinicias.</p></div>
+          <div class="step"><div class="n">03</div><h3>Arrastra</h3><p>Effects › Toolbox › carpeta «Manu CYG». Al timeline.</p></div>
+        </div>
+        <div class="compat cats"><span>Resolve <b>18 · 19 · 20 · 21</b></span><span><b>Gratis</b> y <b>Studio</b></span><span><b>macOS</b> y <b>Windows</b></span><span>Sin plugins ni fuentes extra</span></div>
+        <div class="faq">
+          <details><summary>¿Funciona en la versión gratis de DaVinci Resolve?</summary><p>Sí. Todo está hecho con herramientas de Fusion que trae Resolve gratis. En Studio funciona igual.</p></details>
+          <details><summary>¿Necesito saber Fusion?</summary><p>No. Arrastras el preset y lo cambias en el Inspector: texto, colores, fuente y velocidad. Si quieres ir más allá, se abre en Fusion.</p></details>
+          <details><summary>¿Qué LUT uso con mi cámara?</summary><p>Rec709 para móvil o perfil normal. S-Log3 para Sony, V-Log para Panasonic y Apple Log para iPhone 15 Pro o posterior. Las de LOG ya convierten a Rec.709: van directas sobre el clip.</p></details>
+          <details><summary>¿Puedo usarlos en vídeos para clientes?</summary><p>Sí, en todos tus vídeos, personales y comerciales, sin límite y sin citarme. Lo que no puedes es revender o compartir los archivos.</p></details>
+          <details><summary>¿Cómo los recibo?</summary><p>Al pagar te llega un correo con el enlace de descarga. Puedes volver a descargarlos cuando quieras.</p></details>
+          <details><summary>¿Necesito instalar fuentes?</summary><p>No. Los títulos usan fuentes que ya traen Mac y Windows, y puedes cambiarlas por las tuyas.</p></details>
+          <details><summary>¿Y si tengo un problema?</summary><p>Escríbeme por Instagram a @manu.cyg y lo vemos.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="manu" class="about">
+  <div class="wrap">
+    <div class="kick rv"><i></i>Sobre mí</div>
+    <h2 class="rv about-q">¿Quién hay detrás?</h2>
+    <div class="about-grid">
+      <div class="rv">
+        <p class="about-big">Soy <span class="cu">Manu CYG.</span></p>
+        <p class="about-lead">Filmmaker. Ruedo bodas con <b>@cineyboda</b> y hago reels de cine, fotografía y curiosidades en <b>@manu.cyg</b>. Todo lo edito en DaVinci Resolve.</p>
+        <p class="about-p">Estos presets nacieron en mi propio timeline. Cada vez que repetía un título, un glow o un color, lo convertía en un preset. Al final eran 269, y ahora son tuyos.</p>
+        <div class="ctas"><a href="https://instagram.com/manu.cyg" target="_blank" rel="noopener" class="btn btn-ui">@manu.cyg en Instagram</a><a href="#deliver" class="btn btn-cu">Ver los packs →</a></div>
+      </div>
+      <div class="logo-big rv"><img src="img/logo.png" alt="Manu CYG"><span class="mono">REC ● 4K · 24 FPS</span></div>
+    </div>
+    <div class="about-cards">
+      <div class="acard rv"><div class="n mono">01</div><h3>Bodas y reels</h3><p>Ruedo bodas con Cine y Boda y hago contenido para redes. Los presets salen de ese trabajo.</p></div>
+      <div class="acard rv"><div class="n mono">02</div><h3>Sony FX30 + Resolve</h3><p>Grabo con una Sony FX30 y etalono en Resolve. Por eso las LUTs vienen también para LOG.</p></div>
+      <div class="acard rv"><div class="n mono">03</div><h3>Hechos por mí</h3><p>Cada preset es una macro de Fusion que he construido y probado yo, sin plantillas de otros.</p></div>
+      <div class="acard rv"><div class="n mono">04</div><h3>Pensados para editar rápido</h3><p>Entran y salen solos, se cambian en el Inspector y funcionan en vertical y en horizontal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="rv">Tu próximo vídeo,<br><span class="cu">más rápido.</span></h2>
+    <a href="#deliver" class="btn btn-cu rv" style="margin-top:30px">Conseguir los 269 presets · <span data-p="todo"></span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Manu CYG">
+    <div class="lk"><a href="licencia.html">Licencia</a><a href="legal.html">Aviso legal y privacidad</a><a href="https://instagram.com/manu.cyg" target="_blank" rel="noopener">Instagram</a></div>
+    <span>© 2026 Manu CYG · Fotos de demostración: Unsplash · Web no oficial: DaVinci Resolve es marca de Blackmagic Design.</span>
+  </div>
+</footer>
+
+<nav class="pages" id="pages">
+  <a href="#media" data-s="media"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="10" rx="1.5"/><path d="M8 19h12V9"/></svg>Media</a>
+  <a href="#cut" data-s="cut"><svg viewBox="0 0 24 24"><path d="M3 8h8M13 8h8M3 16h5M10 16h11"/><path d="M12 4v16"/></svg>Cut</a>
+  <a href="#edit" data-s="edit"><svg viewBox="0 0 24 24"><path d="M3 6h10M6 12h15M3 18h12"/><path d="M17 3v6"/></svg>Edit</a>
+  <a href="#fusion" data-s="fusion"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h4l5-5M11.5 12l5 5"/></svg>Fusion</a>
+  <a href="#color" data-s="color"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>Color</a>
+  <a href="#fairlight" data-s="fairlight"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Fairlight</a>
+  <a href="#deliver" data-s="deliver"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4h16v-4"/></svg>Deliver</a>
+</nav>
+
+<script>
+/* ===== AJUSTES: precios y enlaces de pago (Lemon Squeezy) =====
+   Pega el enlace de compra de cada producto. Mientras esté vacío, el botón avisa de que la tienda abre pronto. */
+const TIENDA = {
+  titulos:      { nombre:"Títulos Manu CYG",       precio:14.90, url:"" },
+  efectos:      { nombre:"Efectos Manu CYG",       precio:14.90, url:"" },
+  transiciones: { nombre:"Transiciones Manu CYG",  precio:14.90, url:"" },
+  luts:         { nombre:"LUTs Manu CYG",          precio:14.90, url:"" },
+  bodas:        { nombre:"Bodas Manu CYG",         precio:14.90, url:"" },
+  todo:         { nombre:"Pack Completo Manu CYG", precio:39.90, url:"" }
+};
+/* ============================================================= */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const pad=(n,l=2)=>String(n).padStart(l,"0");
+const eur=n=>n.toLocaleString("es-ES",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+" €";
+const PK=["titulos","efectos","transiciones","luts","bodas"];
+const suma=Math.round(PK.reduce((a,k)=>a+TIENDA[k].precio,0)*100)/100;
+const P={todo:eur(TIENDA.todo.precio),suma:eur(suma),ahorro:eur(Math.round((suma-TIENDA.todo.precio)*100)/100)};
+$$("[data-p]").forEach(e=>e.textContent=P[e.dataset.p]);
+
+/* ---------- listas ---------- */
+const LUTS=["Naranja y Verde Azulado","Blockbuster","Noche Azul","Verano Dorado","Atardecer","Película Cálida","Película Fría","Desaturado Dramático","Bleach Bypass","Mate Pastel","Vintage 70","Sepia Suave","Blanco y Negro Cine","Blanco y Negro Contraste","Verde Digital","Cian Futurista","Neón Rosa","Ciberpunk","Desierto","Invierno","Bosque","Tropical","Moody Marrón","Moody Verde","Cine Negro","Proceso Cruzado","Instantánea","Ensueño","Tarde Lavanda","Hora Dorada","Hora Azul","Documental Natural","Comercial Limpio","Piel Cálida","Terror","Drama Frío","Western","Guerra","Thriller","Romance","Indie Desvaído","Sombras Verdes","Ámbar","Rojo Intenso","Monocromo Azul","Monocromo Ámbar","Alto Contraste Pop","Realce de LOG","Nostalgia 90","Noche Americana"];
+const TIT=["Borde Separado","Borde Separado Triple","Mezcla Serif","Palabra Clave","Contorno que se Rellena","Eco Desplazado","Eco de Contornos","Subrayado que se Dibuja","Caja que Barre","Marcador Fluorescente","Pop Elástico","Rebote por Letras","Máquina de Escribir","Letra a Letra desde Abajo","Palabra a Palabra","Subtítulo Karaoke","Revelado con Máscara","Persiana Dividida","Zoom desde Lejos","Desenfoque a Foco","Espaciado que se Abre","Volteo 3D por Letras","Cascada","Ola","Temblor","Latido","Palabra Gigante","Contador de Cifras","Cifra Grande + Barra","Decodificar","Escribe y Borra","Texto 3D Extruido","Sombra Larga","Degradado Animado","Brillo que Pasa","Neón con Parpadeo","Vídeo dentro de las Letras","Texto detrás de la Persona","Pegatina","Etiqueta Redondeada","Rótulo Inferior Minimal","Rótulo Inferior con Línea","Nombre y Cargo","Capítulo con Número Grande","Cita entre Comillas","Pregunta Gancho","Lista con Checks","Flecha + Texto","Burbuja de Chat","Cierre «Sígueme»"];
+const EF=["Glow Suave","Glow Profundo","Neón de Bordes","Bloom de Luces Altas","Glow Parpadeante","Halo Soñador","Rayos de Luz","Destello que Barre","Glow de Dos Colores","Pulso de Glow","Separación RGB","Bloques Digitales","VHS","Falso Datamosh","Líneas Desplazadas","Pixelado Glitch","Cortes en Tiras","Señal Perdida","Interferencia de TV","Golpe Glitch","Aberración Cromática","Zoom de Impacto","Sacudida de Cámara","Desenfoque de Movimiento","Zoom Radial","Ojo de Pez","Viñeta","Tilt-Shift","Lente Sucia","Fuga de Luz","Look Cine","Blanco y Negro Duro","Grano de Película","Duotono","Película Antigua","Stop Motion","Estela de Movimiento","Flash Blanco","Flash de Foto","Negativo","Contorno del Sujeto","Sombra Paralela","Sombra Larga","Tarjeta","Pantalla Dividida","Espejo / Caleidoscopio","Censura por Bloques","Cómic","Pantalla CRT","Clones Desplazados"];
+const TR=["Zoom In Rápido","Zoom Out","Zoom con Desenfoque Radial","Zoom con Giro","Zoom Golpe + Flash","Barrido Izquierda","Barrido Derecha","Barrido Arriba","Barrido Abajo","Barrido Diagonal","Empuje","Deslizar Elástico","Giro 90°","Giro 360°","Volteo 3D Horizontal","Volteo 3D Vertical","Cubo 3D","Estirar","Ondas Líquidas","Torbellino","Lente","Estirado Panorámico","Ola de Calor","Glitch RGB","Glitch Bloques","VHS","Pixelado","Cortes en Tiras","Estática","Flash Blanco","Fuga de Luz","Quemado de Película","Glow que Ciega","Parpadeo","Rayos de Luz","Círculo que Abre","Persianas","Tiras Divididas","Cuadrícula de Bloques","Diagonal Dividida","Trazo de Pincel","Fundido por Luminancia","Tinta / Humo","Desenfoque Cruzado","Sacudida de Impacto","Fundido a Negro Rápido","Separar en Dos","Caleidoscopio","Sin Cortes","Rebote"];
+const fillList=(id,a)=>$(id).innerHTML=a.map((n,i)=>`<li><b>${pad(i+1)}</b>${n}</li>`).join("");
+fillList("#nEf",EF);fillList("#nTr",TR);
+
+/* ---------- LUTs reales (17x17x17 sacadas de los .cube del pack) ---------- */
+const N=17,S2=N*N,Q=16/255;let LUT=null;
+function applyLut(src,idx,mix=1,L=LUT){
+  const d=src.data,out=new ImageData(src.width,src.height),o=out.data,base=idx*S2*N*3,dg=N*3,db=S2*3;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i]*Q,g=d[i+1]*Q,b=d[i+2]*Q;let r0=r|0,g0=g|0,b0=b|0;if(r0>15)r0=15;if(g0>15)g0=15;if(b0>15)b0=15;
+    const fr=r-r0,fg=g-g0,fb=b-b0,p0=base+(r0+g0*N+b0*S2)*3;
+    for(let c=0;c<3;c++){const p=p0+c;
+      const c00=L[p]+(L[p+3]-L[p])*fr,c10=L[p+dg]+(L[p+dg+3]-L[p+dg])*fr,c01=L[p+db]+(L[p+db+3]-L[p+db])*fr,c11=L[p+db+dg]+(L[p+db+dg+3]-L[p+db+dg])*fr;
+      const a=c00+(c10-c00)*fg,bb=c01+(c11-c01)*fg,v=a+(bb-a)*fb;o[i+c]=d[i+c]+(v-d[i+c])*mix}
+    o[i+3]=255}
+  return out}
+const mk=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
+const loadImg=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});
+function imgData(img,w,h){const c=mk(w,h),x=c.getContext("2d");x.drawImage(img,0,0,w,h);return x.getImageData(0,0,w,h)}
+
+/* ---------- de Rec709 a LOG, con las fórmulas de cada cámara (las mismas que usa el pack) ---------- */
+const X709=[[3.2409699,-1.5373832,-0.4986108],[-0.9692436,1.8759675,0.0415551],[0.0556301,-0.2039770,1.0569715]];
+const mul=(a,b)=>a.map((r,i)=>b[0].map((_,j)=>a[i][0]*b[0][j]+a[i][1]*b[1][j]+a[i][2]*b[2][j]));
+function inv3(m){const [a,b,c]=m[0],[d,e,f]=m[1],[g,h,i]=m[2],A=e*i-f*h,B=-(d*i-f*g),C=d*h-e*g,det=a*A+b*B+c*C;
+  return [[A,-(b*i-c*h),b*f-c*e],[B,a*i-c*g,-(a*f-c*d)],[C,-(a*h-b*g),a*e-b*d]].map(r=>r.map(v=>v/det))}
+const CAMS={
+  rec709:{n:"Rec709",gam:"Rec709 · vídeo normal y móvil"},
+  slog3:{n:"S-Log3",gam:"S-Gamut3.Cine / S-Log3 → Rec709",G:[[0.5990839208,0.2489255161,0.1024464902],[0.2150758201,0.8850685017,-0.1001443219],[-0.0320658495,-0.0276583907,1.1487819910]],
+    e:x=>x>=0.01125?(420+Math.log10((x+0.01)/0.19)*261.5)/1023:(x*(171.2102946929-95)/0.01125+95)/1023},
+  vlog:{n:"V-Log",gam:"V-Gamut / V-Log → Rec709",G:[[0.679644,0.152211,0.118600],[0.260686,0.774894,-0.035580],[-0.009310,-0.004612,1.102980]],
+    e:x=>x<0.01?5.6*x+0.125:0.241514*Math.log10(x+0.00873)+0.598206},
+  applelog:{n:"Apple Log",gam:"Rec.2020 / Apple Log → Rec709",G:[[0.636958,0.144617,0.168881],[0.262700,0.677998,0.059302],[0,0.028073,1.060985]],
+    e:x=>x>=0.01?0.08550479*Math.log2(x+0.00964052)+0.69336945:x>=-0.05641088?47.28711236*(x+0.05641088)**2:0}};
+for(const k in CAMS){const c=CAMS[k];if(c.G)c.M=inv3(mul(X709,c.G))}
+const LIN=new Float32Array(256);
+for(let i=0;i<256;i++){const V=i/255;let L=V<0.081?V/4.5:Math.pow((V+0.099)/1.099,1/0.45);
+  if(L>=0.65){const T=Math.min(L,0.995);L=0.65-0.35*Math.log(1-(T-0.65)/0.35)}LIN[i]=L}
+function toLog(src,cam){const c=CAMS[cam];if(!c.M)return src;const d=src.data,out=new ImageData(src.width,src.height),o=out.data,M=c.M,e=c.e;
+  for(let i=0;i<d.length;i+=4){const r=LIN[d[i]],g=LIN[d[i+1]],b=LIN[d[i+2]];
+    for(let k=0;k<3;k++){const v=e(M[k][0]*r+M[k][1]*g+M[k][2]*b);o[i+k]=v<0?0:v>1?255:v*255}o[i+3]=255}
+  return out}
+
+/* ---------- EDIT: títulos en vivo ---------- */
+const STY=[
+  ["sep","Borde Separado","porque es","BRUTAL","Impact"],
+  ["key","Palabra Clave","esto es","increíble","Georgia"],
+  ["pop","Pop Elástico","","¡BOOM!","Impact"],
+  ["type","Máquina de Escribir","Hola,","Resolve","Courier New"],
+  ["kar","Subtítulo Karaoke","esto lo cambia","todo","Arial"],
+  ["neon","Neón con Parpadeo","modo","Neón","Georgia"],
+  ["count","Contador de Cifras","de retención","87","Impact"]];
+const COLS=["#ff3b30","#d9a074","#ffd400","#3fa9f5","#c6ff3d","#ff4fd8"];
+const st={i:0,small:"",key:"",font:"Impact",color:COLS[0],curve:"elastica",dur:.6,out:true,play:true};
+const VT=[["IA",[["ia-azul","Azul playero"],["ia-cromo","Cromo azul elegante"],["ia-amarillo","Elegante amarillo clasic"],["ia-fade","Fade blanco elegante"],["ia-verde","Gradiente verde"],["ia-rojo","Rojo elegante brillo"]],6],
+  ["Curso",[["curso-instagram","Estilo Instagram Pro"],["curso-elegante","Texto Elegante Animado"],["curso-pulso","Texto Pulso Dinámico"],["curso-numero","Texto con Número"]],15]];
+const evid=$("#evid");let vmode=false;
+function setClip(v){const c=$("#eclipT");c.style.left=v?"8.33%":"16.6%";c.style.width=v?"83.3%":"66.6%"}
+function selVideo(v,n){vmode=true;$("#ttl").style.display="none";evid.style.display="block";if(!evid.src.endsWith(`titulos/${v}.mp4`)){evid.src=`titulos/${v}.mp4`}evid.currentTime=0;if(st.play)evid.play().catch(()=>{});
+  $("#vname").textContent=n+" · render real";$("#eclipT").textContent=n;setClip(true);$("#einsp").classList.add("vmode")}
+function exitVideo(){if(!vmode)return;vmode=false;evid.pause();evid.style.display="none";$("#ttl").style.display="";setClip(false);$("#einsp").classList.remove("vmode")}
+const tree=$("#ttree");
+const extra=TIT.filter(n=>!STY.some(s=>s[1]===n)).slice(0,12);
+tree.insertAdjacentHTML("beforeend",STY.map((s,i)=>`<div class="it d3${i?"":" on"}" data-i="${i}">${s[1]}</div>`).join("")+
+  VT.flatMap(g=>g[1]).map(([v,n])=>`<div class="it d3" data-v="${v}" data-name="${n}">${n}</div>`).join("")+`<div class="fold d3">… y ${80-STY.length-10} más en el pack</div><div class="fold d1">▸ Effects</div><div class="fold d1">▸ Generators</div>`);
+$("#iCol").innerHTML=COLS.map((c,i)=>`<button style="background:${c}" data-c="${c}" class="${i?"":"on"}" title="${c}"></button>`).join("");
+function selStyle(i){exitVideo();const s=STY[i];st.i=i;st.small=s[2];st.key=s[3];st.font=s[4];
+  $("#iSmall").value=st.small;$("#iKey").value=st.key;$("#iFont").value=st.font;$("#vname").textContent=s[1];$("#eclipT").textContent=s[1];build();eT=1}
+tree.addEventListener("click",e=>{const it=e.target.closest(".it");if(!it)return;
+  if(it.dataset.n){it.animate([{background:"rgba(242,121,60,.3)"},{background:"transparent"}],{duration:500});$("#vname").textContent=it.dataset.n+" · incluido en el pack";return}
+  tree.querySelector(".on")?.classList.remove("on");it.classList.add("on");if(it.dataset.v){selVideo(it.dataset.v,it.dataset.name);return}selStyle(+it.dataset.i)});
+$("#iSmall").oninput=e=>{st.small=e.target.value;build()};
+$("#iKey").oninput=e=>{st.key=e.target.value;build()};
+$("#iFont").onchange=e=>{st.font=e.target.value;build()};
+$("#iCurve").onchange=e=>{st.curve=e.target.value;eT=1};
+$("#iDur").oninput=e=>st.dur=+e.target.value;
+$("#iOut").onchange=e=>st.out=e.target.value==="1";
+$("#iCol").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#iCol .on")?.classList.remove("on");b.classList.add("on");st.color=b.dataset.c;ttl.style.setProperty("--kc",st.color)};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ttl=$("#ttl");
+function build(){
+  const s=STY[st.i][0],sm=esc(st.small),k=esc(st.key),f=`font-family:'${st.font}',sans-serif`;let h="";
+  const small=sm?`<div class="ts">${sm}</div>`:"";
+  if(s==="sep")h=small+`<div class="tsep" data-t="${k}" style="${f}"><span>${k}</span></div>`;
+  if(s==="key")h=small+`<div class="tk" style="${f}">${k}</div>`;
+  if(s==="pop")h=small+`<div class="tp" style="${f}">${k}</div>`;
+  if(s==="type")h=`<div class="tt" style="${f}"></div>`;
+  if(s==="kar")h=`<div class="tkar" style="${f}">${(st.small+" "+st.key).trim().split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(" ")}</div>`;
+  if(s==="neon")h=small+`<div class="tn" style="${f}">${k}</div>`;
+  if(s==="count")h=`<div class="tcn" style="${f}"><b>0</b><small>${sm}</small><div class="bar"><i></i></div></div>`;
+  ttl.innerHTML=h;ttl.style.setProperty("--kc",st.color)}
+const EASE={suave:t=>1-Math.pow(1-t,3),
+  elastica:t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*2.0944)+1,
+  rebote:t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375}};
+function frameTitle(lt){
+  if(lt===null){ttl.style.opacity=0;return}
+  const s=STY[st.i][0],E=EASE[st.curve],d=st.dur,pin=clamp(lt/d),e=E(pin),CL=4;
+  const po=st.out?clamp((CL-lt)/(d*.8)):1,eo=EASE.suave(po);
+  ttl.style.opacity=eo;ttl.style.transform=`scale(${.92+.08*eo})`;
+  const small=ttl.querySelector(".ts");if(small){const p=EASE.suave(clamp(lt/(d*.8)));small.style.opacity=p;small.style.transform=`translateY(${(1-p)*20}px)`}
+  if(s==="sep"){const el=ttl.querySelector(".tsep");if(!el)return;el.style.transform=`scale(${.3+.7*e})`;el.style.opacity=clamp(pin*3);el.style.setProperty("--o",(7*EASE.suave(clamp((lt-d*.5)/d))).toFixed(2))}
+  if(s==="key"||s==="neon"||s==="pop"){const el=ttl.querySelector(".tk,.tn,.tp");if(!el)return;const q=s==="key"?clamp((lt-.3)/d):pin,e2=E(q);
+    if(s==="key"){el.style.transform=`translateY(${(1-e2)*40}px) scale(${.8+.2*e2})`;el.style.opacity=clamp(q*3)}
+    if(s==="pop"){el.style.transform=`scale(${e2}) rotate(${(1-e2)*-8}deg)`}
+    if(s==="neon"){const on=lt>1.1||Math.random()>.45;el.style.opacity=on?1:.18;el.style.textShadow=`0 0 .6cqw ${st.color},0 0 2cqw ${st.color},0 0 5cqw ${st.color}`;el.style.transform=`scale(${.9+.1*e})`}}
+  if(s==="type"){const el=ttl.querySelector(".tt");if(!el)return;const sm=st.small?st.small+" ":"",full=sm+st.key,n=Math.floor(full.length*clamp(lt/(d*2.6))),txt=full.slice(0,n);
+    const caret=(Math.floor(lt*2.5)%2)?"▍":" ";el.innerHTML=(n>sm.length?esc(sm)+`<b>${esc(txt.slice(sm.length))}</b>`:esc(txt))+caret;el.style.transform=`scale(${.9+.1*e})`}
+  if(s==="kar"){const sp=ttl.querySelectorAll(".tkar span"),n=sp.length,cur=Math.floor(clamp((lt-.2)/3.2,0,.999)*n);
+    sp.forEach((w,i)=>{w.style.color=i===cur?st.color:i<cur?"#fff":"rgba(255,255,255,.35)";w.style.transform=i===cur?"scale(1.12)":"none"});if(ttl.firstChild)ttl.firstChild.style.transform=`scale(${.7+.3*e})`}
+  if(s==="count"){const el=ttl.querySelector(".tcn");if(!el)return;const target=parseFloat(st.key.replace(",","."))||87,p=EASE.suave(clamp((lt-.1)/1.8));
+    el.querySelector("b").textContent=Math.round(target*p).toLocaleString("es-ES");el.querySelector(".bar i").style.width=(100*p*Math.min(1,target/100))+"%";el.style.transform=`scale(${.6+.4*e})`}
+}
+const ruler=(id,secs)=>$(id).innerHTML=Array.from({length:secs},(_,i)=>`<span style="left:${i/secs*100}%">01:00:${pad(i)}:00</span>`).join("");
+ruler("#eruler",6);ruler("#cruler",4);
+const wave=()=>{let p="";for(let i=0;i<=400;i+=2){const a=Math.abs(Math.sin(i*.07)*Math.sin(i*.013))*9+Math.random()*1.5;p+=`M${i} ${(10-a).toFixed(1)}L${i} ${(10+a).toFixed(1)}`}return p};
+$$(".wave").forEach(s=>s.innerHTML=`<path d="${wave()}" stroke="#d8ffe2" stroke-width="1.2"/>`);
+let eT=0,last=performance.now();const ET=6;
+$("#eplay").onclick=e=>{st.play=!st.play;e.currentTarget.textContent=st.play?"❚❚":"▶"};
+$("#ebeg").onclick=()=>{eT=0;if(vmode)evid.currentTime=0};
+const tc=t=>{const f=Math.floor(t*24);return`01:00:${pad(Math.floor(f/24)%60)}:${pad(f%24)}`};
+function placePh(ph,tl,frac){const lab=tl.querySelector(".lab").offsetWidth,w=tl.offsetWidth-lab;ph.style.left=(lab+frac*w)+"px"}
+
+/* ---------- FUSION: efectos ---------- */
+const FX=[["glow","Glow Suave"],["rgb","Separación RGB"],["vhs","VHS"],["zoom","Zoom de Impacto"],["shake","Sacudida de Cámara"],["bw","Blanco y Negro Duro"],["grain","Grano de Película"],["vig","Viñeta"],["duo","Duotono"],["neg","Negativo"]];
+let fx="glow";
+$("#ftools").innerHTML=FX.map(([k,n],i)=>`<button data-k="${k}" class="${i?"":"on"}">${n}</button>`).join("");
+$("#ftools").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#ftools .on").classList.remove("on");b.classList.add("on");fx=b.dataset.k;$("#fnode").textContent=b.textContent;setFx()};
+const fv=$("#fv"),L_=k=>fv.querySelector("."+k);
+function setFx(){["glow","r","g","b","scan","grain","vig"].forEach(k=>L_(k).style.display="none");const base=L_("base");base.style.filter="";base.style.display="";
+  if(fx==="glow")L_("glow").style.display="block";
+  if(fx==="rgb"||fx==="vhs"){["r","g","b"].forEach(k=>L_(k).style.display="block");base.style.display="none"}
+  if(fx==="vhs"){L_("scan").style.display="block";L_("grain").style.display="block"}
+  if(fx==="grain")L_("grain").style.display="block";
+  if(fx==="vig")L_("vig").style.display="block";
+  if(fx==="bw")base.style.filter="grayscale(1) contrast(1.7) brightness(1.05)";
+  if(fx==="duo")base.style.filter="grayscale(1) sepia(1) hue-rotate(160deg) saturate(3) contrast(1.2)";
+  if(fx==="neg")base.style.filter="invert(1)";
+  $("#flbl").textContent="MediaOut1 · "+FX.find(f=>f[0]===fx)[1]}
+(()=>{const c=mk(256,256),x=c.getContext("2d"),id=x.createImageData(256,256);for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255;id.data.set([v,v,v,255],i)}x.putImageData(id,0,0);L_("grain").style.backgroundImage=`url(${c.toDataURL()})`})();
+function frameFx(t){const base=L_("base"),cyc=t%2.4;
+  base.style.transform="";["r","g","b"].forEach(k=>L_(k).style.transform="");
+  if(fx==="rgb"){const a=cyc>1.4&&cyc<1.9?3.2:1+Math.sin(t*3)*.5;L_("r").style.transform=`translateX(${-a}%)`;L_("b").style.transform=`translateX(${a}%)`}
+  if(fx==="vhs"){const j=Math.random()<.08?(Math.random()-.5)*20:0;L_("r").style.transform=`translate(${-.8+j/10}%,0)`;L_("b").style.transform=`translate(${.8+j/10}%,${j/40}%)`;L_("g").style.transform=`translateX(${j/10}%)`}
+  if(fx==="zoom"){const p=cyc<.25?EASE.suave(cyc/.25):Math.max(0,1-(cyc-.25)/1.2);base.style.transform=`scale(${1+.25*p})`;base.style.filter=`blur(${p*2}px) brightness(${1+p*.3})`}
+  if(fx==="shake"){const a=cyc<.7?(1-cyc/.7)*14:0;base.style.transform=`translate(${(Math.random()-.5)*a}px,${(Math.random()-.5)*a}px) rotate(${(Math.random()-.5)*a*.08}deg) scale(1.06)`}
+  if(fx==="glow")L_("glow").style.opacity=.6+.3*Math.sin(t*2);
+  if(fx==="grain"||fx==="vhs")L_("grain").style.backgroundPosition=`${Math.random()*256|0}px ${Math.random()*256|0}px`}
+
+/* ---------- CUT: transiciones ---------- */
+const TRS=[["zoom","Zoom Golpe + Flash"],["barrido","Barrido Izquierda"],["giro","Volteo 3D Horizontal"],["glitch","Glitch RGB"],["circulo","Círculo que Abre"],["fuga","Fuga de Luz"],["blur","Desenfoque Cruzado"],["giro360","Zoom con Giro"]];
+let tr="zoom";
+$("#ctree").innerHTML=`<div class="fold">▾ Video Transitions</div><div class="fold d1">▾ Transiciones Manu CYG</div>`+TRS.map(([k,n],i)=>`<div class="it d2${i?"":" on"}" data-k="${k}">${n}</div>`).join("")+`<div class="fold d2">… y 42 más</div>`;
+$("#ctree").onclick=e=>{const it=e.target.closest(".it");if(!it)return;$("#ctree .on").classList.remove("on");it.classList.add("on");tr=it.dataset.k;$("#cutName").textContent=it.textContent;$("#ctrclip").textContent=it.textContent};
+$("#ctrclip").textContent=TRS[0][1];
+const ca=$("#ca"),cb=$("#cb"),flash=$("#flash"),leak=$("#leak");
+function frameCut(t){const T=4,lt=t%T,k=Math.floor(t/T)%2,A=k?cb:ca,B=k?ca:cb,p=clamp((lt-1.64)/.72),e=EASE.suave(p);
+  [A,B].forEach(el=>{el.style.transform="";el.style.filter="";el.style.opacity=1;el.style.clipPath="";el.style.zIndex=1});
+  flash.style.opacity=0;leak.style.opacity=0;B.style.zIndex=2;B.style.opacity=p>0?1:0;
+  if(tr==="zoom"){if(p<.5){B.style.opacity=0;A.style.transform=`scale(${1+p*2.4})`;A.style.filter=`blur(${p*24}px)`}else{const q=(p-.5)*2;B.style.transform=`scale(${1.8-.8*EASE.suave(q)})`;B.style.filter=`blur(${(1-q)*14}px)`}flash.style.opacity=clamp(1-Math.abs(p-.5)*5)*.9}
+  if(tr==="barrido"){B.style.transform=`translateX(${(1-e)*100}%)`;A.style.transform=`translateX(${-e*35}%)`;const bl=Math.sin(p*Math.PI)*10;A.style.filter=B.style.filter=`blur(${bl}px)`}
+  if(tr==="giro"){if(p<.5){B.style.opacity=0;A.style.transform=`rotateY(${EASE.suave(p*2)*90}deg) scale(${1-p*.3})`}else{A.style.opacity=0;B.style.transform=`rotateY(${-90+EASE.suave((p-.5)*2)*90}deg) scale(${.85+(p-.5)*.3})`}}
+  if(tr==="glitch"){if(p>0&&p<1){const show=Math.random()<p;B.style.opacity=show?1:0;const el=show?B:A;el.style.transform=`translateX(${(Math.random()-.5)*40}px) skewX(${(Math.random()-.5)*10}deg)`;el.style.filter=`hue-rotate(${Math.random()*180}deg) saturate(2.5)`;el.style.clipPath=Math.random()<.5?`inset(${Math.random()*60}% 0 ${Math.random()*30}% 0)`:""}}
+  if(tr==="circulo"){B.style.clipPath=`circle(${e*80}% at 50% 50%)`}
+  if(tr==="fuga"){B.style.opacity=clamp((p-.35)*2.5);leak.style.opacity=Math.sin(p*Math.PI);leak.style.transform=`translateX(${(p-.5)*40}%) scale(1.4)`}
+  if(tr==="blur"){A.style.filter=`blur(${p*24}px)`;B.style.opacity=p;B.style.filter=`blur(${(1-p)*24}px)`}
+  if(tr==="giro360"){if(p<.5){B.style.opacity=0;A.style.transform=`scale(${1+p*2}) rotate(${EASE.suave(p*2)*180}deg)`;A.style.filter=`blur(${p*14}px)`}else{const q=(p-.5)*2;B.style.transform=`scale(${2-EASE.suave(q)}) rotate(${-180+EASE.suave(q)*180}deg)`;B.style.filter=`blur(${(1-q)*10}px)`}}
+  $("#ctc").textContent=tc(lt);placePh($("#cphd"),$("#ctl"),lt/T)}
+
+/* ---------- COLOR ---------- */
+let cIdx=0,cMix=1,cCam="slog3",cImg="retrato",wipeX=.5,cOut=null;
+const BINS={},PHOTOS={},SRC={};
+const cv=$("#cv"),cx=cv.getContext("2d");
+const getBin=cam=>BINS[cam]||(BINS[cam]=fetch(`luts-${cam}.bin`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Uint8Array(b)));
+const getSrc=(cam,img,small)=>{const k=cam+img+(small?"s":"");return SRC[k]||(SRC[k]=toLog(small?PHOTOS[img+"s"]:PHOTOS[img],cam))};
+function grayOut(v,L){const id=new ImageData(1,1);id.data.set([v,v,v,255]);return applyLut(toLog(id,cCam),cIdx,1,L).data}
+let stillJob=0;
+async function renderColor(recalc=true){
+  const L=await getBin(cCam);if(!PHOTOS.retrato)return;const src=getSrc(cCam,cImg);
+  if(recalc||!cOut)cOut=applyLut(src,cIdx,cMix,L);
+  cx.putImageData(cOut,0,0);const wx=Math.round(960*wipeX);if(wx>0)cx.putImageData(src,0,0,0,0,wx,540);
+  $("#wipe").style.left=wipeX*100+"%";
+  if(recalc){drawScope(cOut);wheels(L);const col=v=>`rgb(${[...grayOut(v,L).slice(0,3)].join(",")})`;$("#nb2").style.background=`linear-gradient(90deg,${col(40)},${col(128)},${col(220)})`}}
+async function renderStills(){const job=++stillJob,L=await getBin(cCam),sd=getSrc(cCam,"retrato",true);
+  $$(".still canvas").forEach((c,i)=>setTimeout(()=>{if(job===stillJob)c.getContext("2d").putImageData(applyLut(sd,i,1,L),0,0)},i*10))}
+function drawScope(img){const c=$("#scope"),x=c.getContext("2d"),W=c.width,H=c.height,d=img.data;x.fillStyle="#0b0b0c";x.fillRect(0,0,W,H);
+  x.strokeStyle="#222226";for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,H*i/4);x.lineTo(W,H*i/4);x.stroke()}
+  const out=x.getImageData(0,0,W,H),o=out.data,cw=W/3;
+  for(let y=0;y<540;y+=3)for(let X=0;X<960;X+=3){const i=(y*960+X)*4;for(let ch=0;ch<3;ch++){const px=Math.floor(ch*cw+X/960*(cw-6)+3),py=Math.floor((1-d[i+ch]/255)*(H-8)+4),j=(py*W+px)*4;o[j+ch]=Math.min(255,o[j+ch]+40);o[j+3]=255;if(ch!==1)o[j+1]=Math.min(255,o[j+1]+6)}}
+  x.putImageData(out,0,0)}
+function wheels(L){
+  $("#wheels").innerHTML=[["Lift",38],["Gamma",128],["Gain",218]].map(([n,v])=>{const [r,g,b]=grayOut(v,L),y=.2126*r+.7152*g+.0722*b;
+    const dx=clamp((b-y)*.9,-36,36),dy=clamp(-(r-y)*.9,-36,36);
+    return`<div class="wheel"><div class="c"><div class="dot" style="left:${50+dx}%;top:${50+dy}%"></div></div>${n}<div class="val">${((y-v)/255>=0?"+":"")}${((y-v)/255).toFixed(2)}</div></div>`}).join("")}
+function labels(){const c=CAMS[cCam],nm=`${pad(cIdx+1)} · ${LUTS[cIdx]}`;
+  $("#cTag").textContent=nm;$("#cTop").textContent=nm.replace(" ·","");$("#cName").textContent=LUTS[cIdx];
+  $("#cTagL").textContent=cCam==="rec709"?"Antes · Rec709":`Antes · ${c.n} (LOG)`;$("#cGam").textContent=c.gam;$("#nh1").textContent=c.n;
+  $("#nb1").style.background=cCam==="rec709"?"linear-gradient(90deg,#222,#888,#eee)":"linear-gradient(90deg,#4a4a4a,#7d7d7d,#a8a8a8)"}
+function selLut(i){cIdx=i;$$(".still").forEach((s,j)=>s.classList.toggle("on",j===i));labels();renderColor()}
+async function selCam(cam){cCam=cam;$$("#camT button").forEach(b=>b.classList.toggle("on",b.dataset.c===cam));labels();
+  const ld=$("#cload");if(!BINS[cam]&&ld){ld.style.display="grid"}
+  await renderColor();if(ld)ld.style.display="none";renderStills()}
+$("#camT").onclick=e=>{const b=e.target.closest("button");if(b)selCam(b.dataset.c)};
+$("#cMix").oninput=e=>{cMix=+e.target.value;renderColor()};
+$("#srcT").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#srcT .on").classList.remove("on");b.classList.add("on");cImg=b.dataset.s;renderColor()};
+const cvw=$("#cvw");let wd=false;const setW=x=>{const r=cvw.getBoundingClientRect();wipeX=clamp((x-r.left)/r.width);renderColor(false)};
+cvw.addEventListener("pointerdown",e=>{wd=true;setW(e.clientX);cvw.setPointerCapture(e.pointerId)});
+cvw.addEventListener("pointermove",e=>{if(wd)setW(e.clientX)});cvw.addEventListener("pointerup",()=>wd=false);
+$("#stills").innerHTML=LUTS.map((n,i)=>`<div class="still${i?"":" on"}" data-i="${i}"><canvas width="192" height="108"></canvas><span><b>${pad(i+1)}</b>${n}</span></div>`).join("");
+$("#stills").onclick=e=>{const s=e.target.closest(".still");if(s)selLut(+s.dataset.i)};
+
+Promise.all([loadImg("img/lut-retrato.jpg"),loadImg("img/lut-playa.jpg")]).then(([a,b])=>{
+  PHOTOS.retrato=imgData(a,960,540);PHOTOS.playa=imgData(b,960,540);PHOTOS.retratos=imgData(a,192,108);PHOTOS.playas=imgData(b,192,108);
+  selCam(cCam);
+}).catch(()=>{$("#cload").textContent="No se pudieron cargar las imágenes"});
+
+
+/* ---------- Bodas: vídeos que se cargan al verse ---------- */
+$("#bodasP").textContent=eur(TIENDA.bodas.precio);
+const bvo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"150px"});
+$$(".bcard video").forEach(v=>bvo.observe(v));
+/* ---------- Deliver (precios) ---------- */
+const JOB=[["titulos","T","var(--clipt)","80 títulos animados · karaoke, rótulos, contadores, elegantes y cinemáticos"],["efectos","FX","var(--clipfx)","50 efectos · glow, glitch, cámara, look y composición"],["transiciones","⇄","var(--clipv)","50 transiciones · zooms, barridos, giros 3D, glitch y luz"],["luts","LUT","#a8454a","50 LUTs · Rec709, S-Log3, V-Log y Apple Log + efecto"],["bodas","♡","#b8955a","39 piezas de boda · títulos, iconos que se dibujan, rótulos, marcos, 8 transiciones y 5 efectos"]];
+$("#jobs").innerHTML=JOB.map(([k,ic,col,d],i)=>`<div class="job"><div class="ic" style="background:${col}">${ic}</div><div><h3>Job ${i+1} · ${TIENDA[k].nombre}</h3><p>${d}</p></div><div class="pr">${eur(TIENDA[k].precio)}</div><a class="btn btn-ui buy" data-k="${k}">Comprar</a></div>`).join("");
+let lsOn=false;
+$$(".buy").forEach(b=>{const t=TIENDA[b.dataset.k];if(t.url){b.href=t.url;b.classList.add("lemonsqueezy-button");lsOn=true}
+  else b.addEventListener("click",e=>{e.preventDefault();alert("La tienda abre muy pronto. Escríbeme por Instagram a @manu.cyg y te aviso.")})});
+if(lsOn){const s=document.createElement("script");s.src="https://app.lemonsqueezy.com/js/lemon.js";s.defer=true;document.body.appendChild(s)}
+
+/* ---------- bucle de animación ---------- */
+const meters=Array.from({length:4},()=>{const d=document.createElement("div");d.className="meter";d.innerHTML="<i></i>";$("#meters").appendChild(d);return{el:d.firstChild,v:.3}});
+selStyle(0);setFx();eT=0;
+let gT=0;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;gT+=dt;
+  if(vmode){if(st.play&&evid.paused)evid.play().catch(()=>{});if(!st.play&&!evid.paused)evid.pause();eT=.5+(evid.currentTime||0)}
+  else{if(st.play)eT=(eT+dt)%ET;frameTitle(eT>=1&&eT<5?eT-1:null)}$("#etc").textContent=tc(eT);placePh($("#ephd"),$("#etl"),eT/ET);
+  frameFx(gT);frameCut(gT);
+  meters.forEach((m,i)=>{m.v+=((.25+Math.abs(Math.sin(gT*(2+i)+i))*.6+Math.random()*.15)-m.v)*.25;m.el.style.height=(m.v*100)+"%"});
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* ---------- barra de páginas y aparición ---------- */
+const tabs=$$("#pages a"),secs=["media","color","fusion","cut","deliver","fairlight"].map(id=>document.getElementById(id));
+function activeTab(){let best=null,bv=-1;const vh=innerHeight;secs.forEach(s=>{const r=s.getBoundingClientRect(),v=Math.min(vh,r.bottom)-Math.max(0,r.top);if(v>bv){bv=v;best=s.id}});
+  if(best==="media"&&$("#edit").getBoundingClientRect().top<vh*.45)best="edit";tabs.forEach(t=>t.classList.toggle("on",t.dataset.s===best))}
+addEventListener("scroll",activeTab,{passive:true});activeTab();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.06});
+$$(".rv").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
