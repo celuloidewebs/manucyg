@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multitexto Viral Manu CYG · Títulos virales para DaVinci Resolve</title>
+<meta name="description" content="El multitexto de los reels virales, listo para arrastrar en DaVinci Resolve: palabra GRANDE, cursiva y frases a izquierda y derecha, con animación de entrada y salida. Fuentes incluidas. 9,90 €.">
+<meta property="og:title" content="Multitexto Viral Manu CYG · DaVinci Resolve">
+<meta property="og:description" content="El multitexto de los reels virales. Arrastras, escribes y listo. 9,90 €.">
+<meta property="og:image" content="https://manucyg.es/img/multitexto-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0604;--p1:#140e0b;--p2:#1c1410;--edge:rgba(176,124,87,.28);--txt:#e6ddd6;--dim:#a2958b;--dim2:#6f635b;--cu:#d9a074;--cu2:#b07c57;--red:#e5452d;--gold:linear-gradient(100deg,#f6d6b2,#d9a074 40%,#b07c57 70%,#f2c99c)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60% 50% at 75% 10%,rgba(229,69,45,.16),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(176,124,87,.14),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.mono{font-family:"JetBrains Mono",monospace}
+.big{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;letter-spacing:-.01em;line-height:.86;text-transform:uppercase}
+.cur{font-family:"Alex Brush",cursive;font-weight:400;line-height:1}
+.nor{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.01em}
+.gold{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cu)}
+.kick i{width:22px;height:1px;background:var(--cu)}
+/* barra */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(10,6,4,.72);border-bottom:1px solid rgba(176,124,87,.16)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top img{height:26px}
+.top nav{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--dim)}
+.top nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;border:0;transition:transform .18s,box-shadow .18s,filter .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-buy{background:var(--red);color:#fff;box-shadow:0 10px 40px -10px rgba(229,69,45,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-buy:hover{box-shadow:0 16px 50px -10px rgba(229,69,45,.95)}
+.btn-gh{border:1px solid var(--edge);color:var(--txt)}
+.btn-sm{padding:10px 18px;font-size:14px;white-space:nowrap}
+/* hero */
+.hero{padding:70px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--edge);border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;color:var(--cu);margin-bottom:26px}
+.badge b{background:var(--gold);color:#1a0f08;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.08em}
+.htitle{position:relative;margin-bottom:26px}
+.htitle .l1{font-size:clamp(22px,2.6vw,34px);color:#fff;display:block}
+.htitle .l2{font-size:clamp(96px,14vw,196px);color:var(--red);display:block;text-shadow:0 18px 60px rgba(229,69,45,.35)}
+.htitle .l3{font-size:clamp(64px,8.6vw,124px);color:#fff;display:block;margin:-.32em 0 0 .6em;text-shadow:0 6px 24px rgba(0,0,0,.7)}
+.lead{color:var(--dim);font-size:19px;max-width:560px}
+.lead b{color:#fff;font-weight:600}
+.cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.price{display:flex;align-items:baseline;gap:10px}
+.price b{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:900;font-size:44px;color:#fff;letter-spacing:-.02em}
+.price s{color:var(--dim2);font-size:18px}
+.note{margin-top:16px;font-size:13.5px;color:var(--dim)}
+.note span{color:var(--cu)}
+/* móvil */
+.phone{position:relative;width:min(360px,80vw);aspect-ratio:9/19.5;margin:0 auto;border-radius:46px;padding:12px;background:linear-gradient(145deg,#2b211b,#0d0806);box-shadow:0 50px 120px -30px rgba(229,69,45,.45),0 0 0 1px rgba(176,124,87,.35),inset 0 0 0 1px rgba(255,255,255,.04)}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#000;container-type:inline-size}
+.screen video,.screen .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) brightness(.62)}
+.screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 65%,rgba(0,0,0,.55))}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30%;height:24px;border-radius:20px;background:#000;z-index:5}
+.ui{position:absolute;z-index:4;right:10px;bottom:90px;display:flex;flex-direction:column;gap:16px;align-items:center;color:#fff;font-size:10px;font-weight:600;opacity:.92}
+.ui i{display:block;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.cap{position:absolute;z-index:4;left:14px;bottom:26px;right:60px;color:#fff;font-size:11px;line-height:1.35}
+.cap b{display:block;font-size:12px}
+.stage{position:absolute;inset:0;z-index:3;perspective:420px}
+.t{position:absolute;color:#fff;white-space:nowrap;text-shadow:.4cqw .6cqw 2.4cqw rgba(0,0,0,.6);will-change:transform,opacity,filter;opacity:0}
+.t.izq{left:8%;font-size:7cqw}
+.t.der{right:8%;font-size:7cqw;text-align:right}
+.t.gra{left:50%;font-size:27cqw;color:var(--red);transform-origin:50% 60%}
+.t.cur{font-size:17cqw}
+/* secciones */
+section{padding:100px 0}
+h2{font-family:Archivo,sans-serif;font-stretch:90%;font-weight:900;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em;color:#fff;margin:14px 0 16px}
+h2 em{font-family:"Alex Brush",cursive;font-style:normal;font-weight:400;color:var(--cu);font-size:1.15em;letter-spacing:0}
+.sub{color:var(--dim);font-size:18px;max-width:620px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.card{position:relative;border:1px solid var(--edge);border-radius:22px;background:linear-gradient(180deg,var(--p2),var(--p1));overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:rgba(217,160,116,.6)}
+.card .v{height:210px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,rgba(229,69,45,.14),transparent 70%);perspective:400px}
+.card .v span{display:block;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.card .v .g{font-size:84px;color:var(--red)}
+.card .v .c{font-size:76px}
+.card .v .n{font-size:26px}
+.card .v .nl{align-self:center;justify-self:start;margin-left:22px}
+.card .v .nr{align-self:center;justify-self:end;margin-right:22px}
+.card .d{padding:20px 22px 24px;border-top:1px solid rgba(176,124,87,.16)}
+.card .d b{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.06em;color:#fff;margin-bottom:6px}
+.card .d p{color:var(--dim);font-size:14.5px}
+/* editor */
+.editor{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;margin-top:40px}
+.fields{display:grid;gap:14px}
+.f{display:grid;gap:6px}
+.f label{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--cu);text-transform:uppercase}
+.f input{width:100%;background:var(--p1);border:1px solid var(--edge);border-radius:12px;padding:14px 16px;color:#fff;font-size:17px;outline:none;transition:border-color .2s}
+.f input:focus{border-color:var(--cu)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.presets button{background:transparent;border:1px solid var(--edge);border-radius:999px;color:var(--dim);padding:7px 14px;font-size:13px;cursor:pointer}
+.presets button:hover,.presets button.on{color:#fff;border-color:var(--cu)}
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.step{border:1px solid var(--edge);border-radius:22px;padding:30px;background:var(--p1)}
+.step .num{font-family:"Alex Brush",cursive;font-size:64px;line-height:.8;color:var(--cu)}
+.step h3{color:#fff;font-size:20px;margin:14px 0 8px}
+.step p{color:var(--dim);font-size:15px}
+/* compra */
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(217,160,116,.45);border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#1e130e,#0d0806);box-shadow:0 40px 120px -40px rgba(229,69,45,.5)}
+.buy .img{background:url(img/multitexto-portada.jpg) center/cover;min-height:520px}
+.buy .info{padding:52px}
+.list{list-style:none;margin:26px 0 30px;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;color:var(--txt);font-size:16px}
+.list li:before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat,linear-gradient(#000,#000);-webkit-mask-composite:source-over}
+.excl{display:flex;gap:12px;align-items:center;border:1px dashed rgba(217,160,116,.45);border-radius:14px;padding:12px 16px;color:var(--cu);font-size:14px;margin-top:22px}
+.secure{display:flex;gap:16px;flex-wrap:wrap;color:var(--dim2);font-size:13px;margin-top:16px}
+/* faq */
+.faq{max-width:780px;margin:40px auto 0}
+details{border-bottom:1px solid rgba(176,124,87,.2);padding:20px 0}
+summary{cursor:pointer;color:#fff;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary:after{content:"+";color:var(--cu);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--dim);margin-top:10px}
+footer{border-top:1px solid rgba(176,124,87,.16);padding:40px 0 120px;color:var(--dim2);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:24px;opacity:.8}
+footer a{margin-right:18px}footer a:hover{color:#fff}
+.sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:30;display:flex;gap:16px;align-items:center;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(20,14,11,.9);backdrop-filter:blur(14px);border:1px solid var(--edge);box-shadow:0 20px 60px rgba(0,0,0,.6);transition:transform .35s;white-space:nowrap}
+.sticky.on{transform:translate(-50%,0)}
+.sticky span{color:#fff;font-weight:600;font-size:14px}
+.sticky span em{font-style:normal;color:var(--cu)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .hero .wrap,.editor,.buy{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
+  .buy .img{min-height:360px}.buy .info{padding:32px}
+  .top nav a.hide{display:none}
+  .hero{padding:40px 0 70px}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.sticky span{display:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="index.html"><img src="img/logo.png" alt="Manu CYG"></a>
+    <nav>
+      <a class="hide" href="#titulos">Los 4 títulos</a>
+      <a class="hide" href="#prueba">Pruébalo</a>
+      <a class="hide" href="index.html">Otros packs</a>
+      <a class="btn btn-buy btn-sm buylink" href="#comprar">Comprar · 9,90 €</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-top:60px">
+  <div class="wrap">
+    <div>
+      <div class="badge rv"><b>NUEVO</b> Pack premium · solo se vende aquí</div>
+      <h1 class="htitle rv" aria-label="Multitexto viral">
+        <span class="l1 nor">el título que usan los</span>
+        <span class="l2 big">VIRALES</span>
+        <span class="l3 cur">multitexto</span>
+      </h1>
+      <p class="lead rv">Ese texto de los reels que <b>se queda en la cabeza</b>: una palabra GRANDE, otra en cursiva y frases a los lados. Ahora en <b>4 títulos para DaVinci Resolve</b> que entran y salen solos. Arrastras, escribes y listo.</p>
+      <div class="cta rv">
+        <a class="btn btn-buy buylink" href="#comprar">Lo quiero · 9,90 €</a>
+        <a class="btn btn-gh" href="#prueba">Pruébalo con tu frase</a>
+      </div>
+      <p class="note rv">Fuentes incluidas · Resolve gratis y Studio · Mac y Windows · <span>descarga al momento</span></p>
+    </div>
+    <div class="rv">
+      <div class="phone"><div class="screen" id="s1">
+        <img class="bgimg" src="img/lut-retrato.jpg" alt="">
+        <div class="island"></div>
+        <div class="stage"></div>
+        <div class="ui"><i></i>12,4 k<i></i>812<i></i>2 304</div>
+        <div class="cap"><b>@manu.cyg</b>multitexto viral · DaVinci Resolve</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="titulos">
+  <div class="wrap">
+    <div class="kick rv"><i></i>Lo que hay dentro</div>
+    <h2 class="rv">Cuatro títulos. <em>Infinitas</em> combinaciones.</h2>
+    <p class="sub rv">Se apilan en pistas, uno encima de otro, y se escalonan unos fotogramas. Así se monta el multitexto de los reels que más se ven.</p>
+    <div class="cards">
+      <div class="card rv"><div class="v"><span class="big g demo">GRANDE</span></div><div class="d"><b>MT GRANDE</b><p>La palabra que golpea. Mayúsculas condensadas en rojo, enorme.</p></div></div>
+      <div class="card rv"><div class="v"><span class="cur c demo">cursiva</span></div><div class="d"><b>MT CURSIVA</b><p>La palabra con estilo, escrita a mano, por encima de la grande.</p></div></div>
+      <div class="card rv"><div class="v" style="place-items:center start"><span class="nor n nl demo">frase normal</span></div><div class="d"><b>MT NORMAL IZQ</b><p>La frase que abre, pegada a la izquierda.</p></div></div>
+      <div class="card rv"><div class="v" style="place-items:center end"><span class="nor n nr demo">frase normal</span></div><div class="d"><b>MT NORMAL DER</b><p>La frase que cierra, pegada a la derecha.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="prueba">
+  <div class="wrap">
+    <div class="kick rv"><i></i>Pruébalo aquí</div>
+    <h2 class="rv">Escribe tu frase. <em>Mira</em> cómo queda.</h2>
+    <p class="sub rv">Es la misma animación del pack: entra con desenfoque, giro 3D y deslizamiento, y sale sola al acabar el clip.</p>
+    <div class="editor">
+      <div class="fields rv">
+        <div class="f"><label>MT Normal Izq</label><input id="i1" maxlength="26" value="nadie te cuenta"></div>
+        <div class="f"><label>MT Grande</label><input id="i2" maxlength="9" value="ESTO"></div>
+        <div class="f"><label>MT Cursiva</label><input id="i3" maxlength="14" value="de verdad"></div>
+        <div class="f"><label>MT Normal Der</label><input id="i4" maxlength="26" value="y lo cambia todo"></div>
+        <div class="presets" id="pre">
+          <button class="on" data-p="0">Clásico</button><button data-p="1">Editor</button><button data-p="2">Boda</button><button data-p="3">Viajes</button><button data-p="4">Negocio</button>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="phone"><div class="screen" id="s2">
+          <img class="bgimg" src="img/lut-playa.jpg" alt="">
+          <div class="island"></div>
+          <div class="stage"></div>
+          <div class="ui"><i></i>98 k<i></i>3 120<i></i>15 k</div>
+          <div class="cap"><b>@tú</b>tu próximo reel</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kick rv"><i></i>Cómo se usa</div>
+    <h2 class="rv">De cero a <em>viral</em> en un minuto.</h2>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h3>Instala las fuentes</h3><p>Vienen dentro del pack. Doble clic en cada una, «Instalar», y ya está. Te queda exactamente igual que en la demo.</p></div>
+      <div class="step rv"><div class="num">2</div><h3>Doble clic en el .drfx</h3><p>Resolve lo instala solo. Lo encuentras en Efectos › Títulos › Multitexto Viral Manu CYG.</p></div>
+      <div class="step rv"><div class="num">3</div><h3>Apila y escribe</h3><p>Cada título en su pista. Cambias el texto, el color o el tamaño en el Inspector, y la animación se ajusta sola al clip.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="comprar">
+  <div class="wrap">
+    <div class="buy rv">
+      <div class="img" role="img" aria-label="Portada de Multitexto Viral Manu CYG"></div>
+      <div class="info">
+        <div class="kick"><i></i>Multitexto Viral Manu CYG</div>
+        <h2 style="font-size:clamp(34px,4vw,52px)">Tu próximo reel, <em>con este texto.</em></h2>
+        <div class="price"><b>9,90 €</b><span style="color:var(--dim)">pago único · IVA incluido</span></div>
+        <ul class="list">
+          <li>4 títulos animados: MT Grande, MT Cursiva, MT Normal Izq y MT Normal Der</li>
+          <li>Entrada y salida automáticas: desenfoque, giro 3D y deslizamiento, todo regulable</li>
+          <li>Las 3 fuentes incluidas, con licencia libre</li>
+          <li>DaVinci Resolve 18, 19, 20 y 21 · gratis y Studio · Mac y Windows</li>
+          <li>Uso personal y comercial en todos tus vídeos</li>
+          <li>Instrucciones en español e inglés</li>
+        </ul>
+        <a class="btn btn-buy buylink" id="buy" href="#" style="width:100%;font-size:18px;padding:19px">Comprar ahora · 9,90 €</a>
+        <div class="secure"><span>🔒 Pago seguro con Stripe</span><span>Tarjeta · Apple Pay · Google Pay</span><span>Descarga al momento</span></div>
+        <div class="excl">✦ Edición aparte: no está en el Pack Completo. Solo se consigue aquí.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div style="text-align:center"><div class="kick"><i></i>Preguntas</div><h2>Antes de comprar</h2></div>
+    <div class="faq">
+      <details><summary>¿Funciona con DaVinci Resolve gratis?</summary><p>Sí. Funciona en Resolve 18, 19, 20 y 21, en la versión gratis y en Studio, en Mac y en Windows.</p></details>
+      <details><summary>¿Tengo que comprar las fuentes?</summary><p>No. Las tres fuentes (Alex Brush, Archivo ExtraCondensed e Inter Tight) vienen dentro del pack, con licencia libre. Las instalas con doble clic.</p></details>
+      <details><summary>¿Puedo cambiar el color, la fuente o el tamaño?</summary><p>Sí, como cualquier Text+ de Resolve: texto, fuente, tamaño, color y posición en el Inspector. En la pestaña Animación regulas la entrada, la salida, su duración, el desenfoque, el giro 3D y el deslizamiento.</p></details>
+      <details><summary>¿Sirve para vídeo vertical?</summary><p>Sí. Está pensado para reels, TikTok y Shorts, y funciona igual en horizontal.</p></details>
+      <details><summary>¿Está incluido en el Pack Completo?</summary><p>No. Multitexto Viral se vende aparte y solo en esta página.</p></details>
+      <details><summary>¿Cómo lo recibo?</summary><p>Al pagar se abre la página de descarga, con un enlace solo para ti que funciona durante 48 horas. Si necesitas volver a descargarlo, escríbeme por Instagram a @manu.cyg.</p></details>
+      <details><summary>¿Puedo usarlo en vídeos de clientes?</summary><p>Sí, en todos tus vídeos, personales y comerciales. Lo que no se puede es revender ni compartir los archivos del pack.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Manu CYG">
+    <div><a href="index.html">Todos los packs</a><a href="licencia.html">Licencia</a><a href="legal.html">Aviso legal y privacidad</a><a href="https://instagram.com/manu.cyg" target="_blank" rel="noopener">Instagram</a></div>
+    <span>© 2026 Manu CYG · DaVinci Resolve es marca de Blackmagic Design.</span>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><span>Multitexto Viral · <em>9,90 €</em></span><a class="btn btn-buy btn-sm buylink" href="#comprar">Comprar</a></div>
+
+<script>
+/* ===== Enlace de pago (Stripe) ===== */
+const BUY = "https://buy.stripe.com/6oUbJ3apy6hI9Xx9Z857W06";
+document.querySelectorAll(".buylink").forEach(a => { if (a.id === "buy" || BUY.startsWith("http")) a.href = BUY; });
+
+/* ===== La animación de los títulos: la misma del pack (curva cúbica, desenfoque 10, giro 3D 70°, desliza) ===== */
+const D = 0.4, ease = p => 1 - Math.pow(1 - Math.min(Math.max(p, 0), 1), 3);
+function pose(el, e, slide = true) {
+  el.style.opacity = e;
+  el.style.filter = `blur(${(1 - e) * 10 * 0.6}px)`;
+  const base = el.dataset.base || "";
+  el.style.transform = `${base} translateY(${slide ? (1 - e) * 18 : 0}%) rotateX(${(1 - e) * 70}deg)`;
+}
+const SETS = [
+  ["nadie te cuenta", "ESTO", "de verdad", "y lo cambia todo"],
+  ["si editas en", "RESOLVE", "necesitas", "este multitexto"],
+  ["el día que", "DIJIMOS", "sí, quiero", "y todo empezó"],
+  ["el sitio que", "NADIE", "conoce", "y deberías ver"],
+  ["así fue como", "VENDÍ", "el doble", "en un solo mes"]
+];
+function makeStage(screen) {
+  const st = screen.querySelector(".stage");
+  st.innerHTML = `<div class="t izq nor"></div><div class="t gra big"></div><div class="t cur"></div><div class="t der nor"></div>`;
+  const [a, b, c, d] = st.children;
+  a.style.top = "33%"; b.style.top = "38%"; c.style.top = "53%"; c.style.left = "18%"; d.style.top = "66%";
+  b.dataset.base = "translateX(-50%)";
+  return [a, b, c, d];
+}
+function fit(el, max) { // que la palabra grande no se salga
+  el.style.fontSize = ""; const w = el.parentElement.clientWidth * max;
+  if (el.scrollWidth > w) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * w / el.scrollWidth) + "px";
+}
+function runner(screen, getSet) {
+  const els = makeStage(screen);
+  const T = 4.6, offs = [0, .25, .5, .75];
+  let last = -1;
+  function frame(now) {
+    const t = (now / 1000) % T, k = Math.floor(now / 1000 / T);
+    if (k !== last) { last = k; getSet(k).forEach((s, i) => els[i].textContent = s); fit(els[1], .92); }
+    els.forEach((el, i) => {
+      const tin = t - offs[i], tout = (T - .35) - t;
+      pose(el, Math.min(ease(tin / D), ease(tout / D)), true);
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+runner(document.getElementById("s1"), k => SETS[k % SETS.length]);
+const ins = ["i1", "i2", "i3", "i4"].map(id => document.getElementById(id));
+runner(document.getElementById("s2"), () => ins.map((x, i) => i === 1 ? x.value.toUpperCase() : x.value));
+document.getElementById("pre").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#pre button").forEach(x => x.classList.toggle("on", x === b));
+  SETS[+b.dataset.p].forEach((s, i) => ins[i].value = s);
+};
+/* tarjetas: cada título se anima en bucle */
+document.querySelectorAll(".card .demo").forEach((el, i) => {
+  const T = 2.6;
+  (function f(now) { const t = ((now / 1000) + i * .35) % T; pose(el, Math.min(ease(t / D), ease((T - .3 - t) / D))); requestAnimationFrame(f); })(0);
+});
+/* aparición y barra fija */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target) } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+const sticky = document.getElementById("sticky"), buy = document.getElementById("comprar");
+addEventListener("scroll", () => { const r = buy.getBoundingClientRect(); sticky.classList.toggle("on", scrollY > 700 && (r.top > innerHeight || r.bottom < 0)); }, { passive: true });
+</script>
+</body>
+</html>
