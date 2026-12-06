@@ -427,7 +427,7 @@ footer .lk{display:flex;gap:18px}
       <div class="atop"><span class="t on">◐ Gallery</span><span class="t">LUTs</span><span class="t">Nodes</span><span class="sp"></span><span class="t" id="cTop">01 Naranja y Verde Azulado</span></div>
       <div class="gal"><div class="ph"><b>Gallery</b><span>50 LUTs</span></div><div class="stills" id="stills"></div></div>
       <div class="vbox">
-        <div class="transport tr2"><div class="tabs2" id="camT"><button data-c="rec709">Rec709</button><button data-c="slog3" class="on">S-Log3</button><button data-c="vlog">V-Log</button><button data-c="applelog">Apple Log</button></div><div class="tabs2" id="srcT"><button class="on" data-s="retrato">Retrato</button><button data-s="playa">Playa</button></div></div>
+        <div class="transport tr2"><div class="tabs2" id="camT"><button data-c="rec709">Rec709</button><button data-c="slog3" class="on">S-Log3</button><button data-c="vlog">V-Log</button><button data-c="applelog">Apple Log</button><button data-c="clog3">C-Log3</button><button data-c="flog2">F-Log2</button><button data-c="nlog">N-Log</button><button data-c="dlog">D-Log</button></div><div class="tabs2" id="srcT"><button class="on" data-s="retrato">Retrato</button><button data-s="playa">Playa</button></div></div>
         <div class="vw drag" id="cvw"><canvas id="cv" width="960" height="540"></canvas><div class="wipe" id="wipe"></div><span class="tag l" id="cTagL">Antes · S-Log3 (LOG)</span><span class="tag r" id="cTag">01 · Naranja y Verde Azulado</span><div class="load" id="cload">Cargando LUTs…</div></div>
         <div class="transport"><span class="tcode">01:00:12:08</span><span id="cGam">S-Gamut3.Cine / S-Log3 → Rec709</span></div>
       </div>
@@ -442,8 +442,8 @@ footer .lk{display:flex;gap:18px}
             <div style="font-weight:700;color:#fff;font-size:15px" id="cName">Naranja y Verde Azulado</div>
             <div class="row"><label>Intensidad</label><input type="range" id="cMix" min="0" max="1" step="0.01" value="1"></div>
           </div>
-          <div class="grp" style="border:0"><div class="gh">Cada LUT, en 4 versiones</div>
-            <p style="color:var(--dim);font-size:12.5px"><b style="color:#eee">Rec709</b> para móvil y vídeo normal. <b style="color:#eee">S-Log3</b> (Sony), <b style="color:#eee">V-Log</b> (Panasonic) y <b style="color:#eee">Apple Log</b> (iPhone) pasan el LOG a Rec709 y aplican el color en un solo paso.</p>
+          <div class="grp" style="border:0"><div class="gh">Cada LUT, en 8 versiones</div>
+            <p style="color:var(--dim);font-size:12.5px"><b style="color:#eee">Rec709</b> para móvil y vídeo normal. <b style="color:#eee">S-Log3</b> (Sony), <b style="color:#eee">V-Log</b> (Panasonic), <b style="color:#eee">Apple Log</b> (iPhone), <b style="color:#eee">C-Log3</b> (Canon), <b style="color:#eee">F-Log2</b> (Fujifilm), <b style="color:#eee">N-Log</b> (Nikon) y <b style="color:#eee">D-Log</b> (DJI) pasan el LOG a Rec709 y aplican el color en un solo paso.</p>
             <p style="color:var(--dim);font-size:12px;margin-top:10px">Y cada LUT también como efecto para arrastrar al clip, con intensidad, exposición, saturación y viñeta.</p>
             <p style="color:var(--dim2);font-size:11px;margin-top:10px">La foto de prueba se ha pasado a cada LOG con las fórmulas oficiales de cada cámara.</p>
           </div>
@@ -609,7 +609,7 @@ footer .lk{display:flex;gap:18px}
         <div class="faq">
           <details><summary>¿Funciona en la versión gratis de DaVinci Resolve?</summary><p>Sí. Todo está hecho con herramientas de Fusion que trae Resolve gratis. En Studio funciona igual.</p></details>
           <details><summary>¿Necesito saber Fusion?</summary><p>No. Arrastras el preset y lo cambias en el Inspector: texto, colores, fuente y velocidad. Si quieres ir más allá, se abre en Fusion.</p></details>
-          <details><summary>¿Qué LUT uso con mi cámara?</summary><p>Rec709 para móvil o perfil normal. S-Log3 para Sony, V-Log para Panasonic y Apple Log para iPhone 15 Pro o posterior. Las de LOG ya convierten a Rec.709: van directas sobre el clip.</p></details>
+          <details><summary>¿Qué LUT uso con mi cámara?</summary><p>Rec709 para móvil o perfil normal. S-Log3 para Sony, V-Log para Panasonic, Apple Log para iPhone 15 Pro o posterior, C-Log3 para Canon, F-Log2 para Fujifilm, N-Log para Nikon y D-Log para DJI. Las de LOG ya convierten a Rec.709: van directas sobre el clip. Con DJI D-Log M, pon antes la LUT oficial de DJI a Rec.709 y luego una de la carpeta Rec709.</p></details>
           <details><summary>¿Puedo usarlos en vídeos para clientes?</summary><p>Sí, en todos tus vídeos, personales y comerciales, sin límite y sin citarme. Lo que no puedes es revender o compartir los archivos.</p></details>
           <details><summary>¿Cómo los recibo?</summary><p>Al pagar se abre directamente la página de descarga, con un enlace solo para ti que funciona durante 48 horas. Si necesitas volver a descargarlo después, escríbeme por Instagram a @manu.cyg y te lo mando.</p></details>
           <details><summary>¿Necesito instalar fuentes?</summary><p>No. Los títulos usan fuentes que ya traen Mac y Windows, y puedes cambiarlas por las tuyas.</p></details>
@@ -725,7 +725,15 @@ const CAMS={
   vlog:{n:"V-Log",gam:"V-Gamut / V-Log → Rec709",G:[[0.679644,0.152211,0.118600],[0.260686,0.774894,-0.035580],[-0.009310,-0.004612,1.102980]],
     e:x=>x<0.01?5.6*x+0.125:0.241514*Math.log10(x+0.00873)+0.598206},
   applelog:{n:"Apple Log",gam:"Rec.2020 / Apple Log → Rec709",G:[[0.636958,0.144617,0.168881],[0.262700,0.677998,0.059302],[0,0.028073,1.060985]],
-    e:x=>x>=0.01?0.08550479*Math.log2(x+0.00964052)+0.69336945:x>=-0.05641088?47.28711236*(x+0.05641088)**2:0}};
+    e:x=>x>=0.01?0.08550479*Math.log2(x+0.00964052)+0.69336945:x>=-0.05641088?47.28711236*(x+0.05641088)**2:0},
+  clog3:{n:"C-Log3",gam:"Cinema Gamut / C-Log3 → Rec709",G:[[0.71605,0.129683,0.104723],[0.261261,0.869642,-0.130904],[-0.009676,-0.236482,1.335216]],
+    e:x=>{const y=x/0.9,v=y<-0.014?-0.36726845*Math.log10(1-14.98325*y)+0.12783901:y<=0.014?1.9754798*y+0.12512219:0.36726845*Math.log10(14.98325*y+1)+0.12240537;return(v*876+64)/1023}},
+  flog2:{n:"F-Log2",gam:"F-Gamut / F-Log2 → Rec709",G:[[0.636958,0.144617,0.168881],[0.262700,0.677998,0.059302],[0,0.028073,1.060985]],
+    e:x=>x>=0.000889?0.245281*Math.log10(5.555556*x+0.064829)+0.384316:8.799461*x+0.092864},
+  nlog:{n:"N-Log",gam:"N-Gamut / N-Log → Rec709",G:[[0.636958,0.144617,0.168881],[0.262700,0.677998,0.059302],[0,0.028073,1.060985]],
+    e:x=>(x<0.328?650*Math.cbrt(x+0.0075):150*Math.log(x)+619)/1023},
+  dlog:{n:"D-Log",gam:"D-Gamut / D-Log → Rec709",G:[[0.648172,0.194058,0.108226],[0.283005,0.813196,-0.096201],[-0.018258,-0.083168,1.190484]],
+    e:x=>x<=0.0078?6.025*x+0.0929:0.256663*Math.log10(0.9892*x+0.0108)+0.584555}};
 for(const k in CAMS){const c=CAMS[k];if(c.G)c.M=inv3(mul(X709,c.G))}
 const LIN=new Float32Array(256);
 for(let i=0;i<256;i++){const V=i/255;let L=V<0.081?V/4.5:Math.pow((V+0.099)/1.099,1/0.45);
@@ -914,7 +922,7 @@ const bvo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
   if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:"150px"});
 $$(".bcard video").forEach(v=>bvo.observe(v));
 /* ---------- Deliver (precios) ---------- */
-const JOB=[["titulos","T","var(--clipt)","80 títulos animados · karaoke, rótulos, contadores, elegantes y cinemáticos"],["efectos","FX","var(--clipfx)","50 efectos · glow, glitch, cámara, look y composición"],["transiciones","⇄","var(--clipv)","50 transiciones · zooms, barridos, giros 3D, glitch y luz"],["luts","LUT","#a8454a","50 LUTs · Rec709, S-Log3, V-Log y Apple Log + efecto"],["bodas","♡","#b8955a","39 piezas de boda · títulos, iconos que se dibujan, rótulos, marcos, 8 transiciones y 5 efectos"]];
+const JOB=[["titulos","T","var(--clipt)","80 títulos animados · karaoke, rótulos, contadores, elegantes y cinemáticos"],["efectos","FX","var(--clipfx)","50 efectos · glow, glitch, cámara, look y composición"],["transiciones","⇄","var(--clipv)","50 transiciones · zooms, barridos, giros 3D, glitch y luz"],["luts","LUT","#a8454a","50 LUTs · Rec709, Sony, Panasonic, iPhone, Canon, Fujifilm, Nikon y DJI + efecto"],["bodas","♡","#b8955a","39 piezas de boda · títulos, iconos que se dibujan, rótulos, marcos, 8 transiciones y 5 efectos"]];
 $("#jobs").innerHTML=JOB.map(([k,ic,col,d],i)=>`<div class="job"><div class="ic" style="background:${col}">${ic}</div><div><h3>Job ${i+1} · ${TIENDA[k].nombre}</h3><p>${d}</p></div><div class="pr">${eur(TIENDA[k].precio)}</div><a class="btn btn-ui buy" data-k="${k}">Comprar</a></div>`).join("");
 $$(".buy").forEach(b=>{const t=TIENDA[b.dataset.k];if(t.url){b.href=t.url;b.target="_blank";b.rel="noopener"}
   else b.addEventListener("click",e=>{e.preventDefault();alert("La tienda abre muy pronto. Escríbeme por Instagram a @manu.cyg y te aviso.")})});
