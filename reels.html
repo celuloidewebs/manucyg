@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de Reels IA · Manu CYG · Reels terminados con Claude</title>
+<meta name="description" content="Le das una idea a Claude y te devuelve el reel terminado: guion, voz, animación, sonidos, subtítulos y portada. El sistema con el que hago @misgallinasencasa: dos reels virales con más de 200 mil reproducciones. 24,90 €.">
+<meta property="og:title" content="Fábrica de Reels IA · Manu CYG">
+<meta property="og:description" content="Una idea entra, sale el reel terminado. El sistema con el que hago una cuenta entera con IA. 24,90 €.">
+<meta property="og:image" content="https://manucyg.es/img/reels-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0604;--p1:#140e0b;--p2:#1c1410;--edge:rgba(176,124,87,.28);--txt:#e6ddd6;--dim:#a2958b;--dim2:#6f635b;--cu:#d9a074;--cu2:#b07c57;--red:#e5452d;--gold:linear-gradient(100deg,#f6d6b2,#d9a074 40%,#b07c57 70%,#f2c99c)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(60% 50% at 75% 10%,rgba(229,69,45,.16),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(176,124,87,.14),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.big{font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;letter-spacing:-.01em;line-height:.86;text-transform:uppercase}
+.cur{font-family:"Alex Brush",cursive;font-weight:400;line-height:1}
+.nor{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.01em}
+.kick{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cu)}
+.kick i{width:22px;height:1px;background:var(--cu)}
+/* barra */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(10,6,4,.72);border-bottom:1px solid rgba(176,124,87,.16)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top img{height:26px}
+.top nav{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--dim)}
+.top nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;border:0;transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-buy{background:var(--red);color:#fff;box-shadow:0 10px 40px -10px rgba(229,69,45,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-buy:hover{box-shadow:0 16px 50px -10px rgba(229,69,45,.95)}
+.btn-gh{border:1px solid var(--edge);color:var(--txt)}
+.btn-sm{padding:10px 18px;font-size:14px;white-space:nowrap}
+/* hero */
+.hero{padding:60px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--edge);border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;color:var(--cu);margin-bottom:26px}
+.badge b{background:var(--gold);color:#1a0f08;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.08em}
+.htitle{position:relative;margin-bottom:26px}
+.htitle .l1{font-size:clamp(22px,2.6vw,34px);color:#fff;display:block}
+.htitle .l2{font-size:clamp(96px,14vw,196px);color:var(--red);display:block;text-shadow:0 18px 60px rgba(229,69,45,.35)}
+.htitle .l3{font-size:clamp(64px,8.6vw,124px);color:#fff;display:block;margin:-.32em 0 0 .6em;text-shadow:0 6px 24px rgba(0,0,0,.7)}
+.lead{color:var(--dim);font-size:19px;max-width:560px}
+.lead b{color:#fff;font-weight:600}
+.cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:32px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-family:Archivo,sans-serif;font-stretch:80%;font-weight:900;font-size:44px;color:#fff;letter-spacing:-.02em}
+.note{margin-top:16px;font-size:13.5px;color:var(--dim)}
+.note span{color:var(--cu)}
+/* móvil con vídeo */
+.phone{position:relative;width:min(340px,78vw);aspect-ratio:9/19.5;margin:0 auto;border-radius:46px;padding:12px;background:linear-gradient(145deg,#2b211b,#0d0806);box-shadow:0 50px 120px -30px rgba(229,69,45,.45),0 0 0 1px rgba(176,124,87,.35),inset 0 0 0 1px rgba(255,255,255,.04)}
+.screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#000}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:30%;height:24px;border-radius:20px;background:#000;z-index:5}
+.sound{position:absolute;z-index:6;right:14px;bottom:16px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}
+.sound.on{background:var(--red)}
+/* secciones */
+section{padding:100px 0}
+h2{font-family:Archivo,sans-serif;font-stretch:90%;font-weight:900;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em;color:#fff;margin:14px 0 16px}
+h2 em{font-family:"Alex Brush",cursive;font-style:normal;font-weight:400;color:var(--cu);font-size:1.15em;letter-spacing:0}
+.sub{color:var(--dim);font-size:18px;max-width:640px}
+.sub b{color:#fff;font-weight:600}
+/* resultados */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.stat{border:1px solid var(--edge);border-radius:22px;padding:30px;background:linear-gradient(180deg,var(--p2),var(--p1))}
+.stat b{display:block;font-family:Archivo,sans-serif;font-stretch:70%;font-weight:900;font-size:clamp(54px,6vw,80px);line-height:.9;color:var(--red)}
+.stat span{display:block;color:#fff;font-weight:600;margin-top:10px}
+.stat p{color:var(--dim);font-size:14.5px;margin-top:4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px}
+.duo figure{display:grid;gap:18px;justify-items:center}
+.duo figcaption{text-align:center;color:var(--dim);font-size:15px;max-width:340px}
+.duo figcaption b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+.views{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:900;font-size:56px;line-height:.9;color:var(--red);text-align:center}
+.views small{display:block;font-family:Inter,sans-serif;font-stretch:100%;font-size:14px;font-weight:600;color:#fff;margin-top:6px}
+.meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;color:var(--txt);font-size:15px;font-weight:600}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.viral{display:inline-block;background:var(--red);color:#fff;font:700 11px "JetBrains Mono",monospace;letter-spacing:.12em;border-radius:999px;padding:4px 10px;margin-bottom:6px}
+/* tarjetas */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.card{border:1px solid var(--edge);border-radius:22px;background:linear-gradient(180deg,var(--p2),var(--p1));padding:28px 24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:rgba(217,160,116,.6)}
+.card .ico{font-size:30px;line-height:1}
+.card b{display:block;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.06em;color:#fff;margin:18px 0 8px;text-transform:uppercase}
+.card p{color:var(--dim);font-size:14.5px}
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.step{border:1px solid var(--edge);border-radius:22px;padding:30px;background:var(--p1)}
+.step .num{font-family:"Alex Brush",cursive;font-size:64px;line-height:.8;color:var(--cu)}
+.step h3{color:#fff;font-size:20px;margin:14px 0 8px}
+.step p{color:var(--dim);font-size:15px}
+.step code{font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--cu);background:rgba(176,124,87,.12);border-radius:6px;padding:2px 7px}
+/* lo que necesitas */
+.need{display:grid;gap:12px;margin-top:40px;max-width:860px}
+.need li{list-style:none;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:baseline;border:1px solid var(--edge);border-radius:16px;padding:18px 22px;background:var(--p1)}
+.need li b{color:#fff;font-size:17px}
+.need li span{color:var(--cu);font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
+.need li p{grid-column:1/-1;color:var(--dim);font-size:14.5px}
+.small{color:var(--dim2);font-size:13px;margin-top:14px}
+/* compra */
+.buy{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(217,160,116,.45);border-radius:30px;overflow:hidden;background:linear-gradient(135deg,#1e130e,#0d0806);box-shadow:0 40px 120px -40px rgba(229,69,45,.5)}
+.buy .img{background:url(reels/nidales.jpg) center/cover;min-height:560px}
+.buy .info{padding:52px}
+.list{list-style:none;margin:26px 0 30px;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start;color:var(--txt);font-size:16px}
+.list li:before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/14px no-repeat,linear-gradient(#000,#000);-webkit-mask-composite:source-over}
+.secure{display:flex;gap:16px;flex-wrap:wrap;color:var(--dim2);font-size:13px;margin-top:16px}
+.excl{display:flex;gap:12px;align-items:center;border:1px dashed rgba(217,160,116,.45);border-radius:14px;padding:12px 16px;color:var(--cu);font-size:14px;margin-top:22px}
+/* faq */
+.faq{max-width:780px;margin:40px auto 0}
+details{border-bottom:1px solid rgba(176,124,87,.2);padding:20px 0}
+summary{cursor:pointer;color:#fff;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--cu);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--dim);margin-top:10px}
+footer{border-top:1px solid rgba(176,124,87,.16);padding:40px 0 120px;color:var(--dim2);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:24px;opacity:.8}
+footer a{margin-right:18px}footer a:hover{color:#fff}
+.sticky{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:30;display:flex;gap:16px;align-items:center;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(20,14,11,.9);backdrop-filter:blur(14px);border:1px solid var(--edge);box-shadow:0 20px 60px rgba(0,0,0,.6);transition:transform .35s;white-space:nowrap}
+.sticky.on{transform:translate(-50%,0)}
+.sticky span{color:#fff;font-weight:600;font-size:14px}
+.sticky span em{font-style:normal;color:var(--cu)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+  .hero .wrap,.buy,.duo{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}.steps,.stats{grid-template-columns:1fr}
+  .buy .img{min-height:420px}.buy .info{padding:32px}
+  .top nav a.hide{display:none}
+  .hero{padding:40px 0 70px}
+  section{padding:70px 0}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.sticky span{display:none}.need li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="index.html"><img src="img/logo.png" alt="Manu CYG"></a>
+    <nav>
+      <a class="hide" href="#resultados">Resultados</a>
+      <a class="hide" href="#como">Cómo funciona</a>
+      <a class="hide" href="#necesitas">Qué necesitas</a>
+      <a class="btn btn-buy btn-sm buylink" href="#comprar">Comprar · 24,90 €</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="badge rv"><b>NUEVO</b> Fábrica de Reels IA · solo se vende aquí</div>
+      <h1 class="htitle rv" aria-label="Una idea entra, sale el reel terminado sin grabar">
+        <span class="l1 nor">una idea entra, sale el reel</span>
+        <span class="l2 big">TERMINADO</span>
+        <span class="l3 cur">sin grabar</span>
+      </h1>
+      <p class="lead rv">Le dices a Claude <b>«hazme un vídeo sobre...»</b> y te devuelve el reel listo para subir: guion que engancha, voz, animación, sonidos, subtítulos y portada. Es el sistema con el que hago <b>@misgallinasencasa</b> de principio a fin.</p>
+      <div class="cta rv">
+        <a class="btn btn-buy buylink" href="#comprar">Lo quiero · 24,90 €</a>
+        <a class="btn btn-gh" href="#resultados">Ver lo que consigue</a>
+      </div>
+      <p class="note rv">Con IA · sin editar · sin saber programar · Mac y Windows · <span>descarga al momento</span></p>
+    </div>
+    <div class="rv">
+      <div class="phone"><div class="screen">
+        <video src="reels/frio.mp4" poster="reels/frio.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="island"></div>
+        <button class="sound" type="button">🔇 Activar sonido</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="wrap">
+    <div class="kick rv"><i></i>Lo que consigue</div>
+    <h2 class="rv">Dos reels <em>virales.</em> Cero grabaciones.</h2>
+    <p class="sub rv">Abrí <b>@misgallinasencasa</b> en noviembre de 2026 y todos sus reels salen de este sistema: sin cara, sin cámara y sin editar un solo vídeo a mano. Estos son los dos que más lo han petado, con sus números de Instagram.</p>
+    <div class="stats">
+      <div class="stat rv"><b>+200 mil</b><span>reproducciones</span><p>entre los dos reels, en menos de tres semanas.</p></div>
+      <div class="stat rv"><b>1.644</b><span>veces compartidos</span><p>La gente se los manda a sus amigos: eso es lo que hace que un reel corra.</p></div>
+      <div class="stat rv"><b>5.160</b><span>me gusta y 111 comentarios</span><p>Gente preguntando y contando cómo tiene sus gallinas.</p></div>
+    </div>
+    <div class="duo">
+      <figure class="rv">
+        <div class="phone"><div class="screen">
+          <video src="reels/frio.mp4" poster="reels/frio.jpg" muted loop playsinline preload="none"></video>
+          <div class="island"></div>
+          <button class="sound" type="button">🔇 Activar sonido</button>
+        </div></div>
+        <div class="views">127 mil<small>reproducciones</small></div>
+        <div class="meta"><span>❤️ 3.010</span><span>💬 69</span><span>📤 1.055 compartidos</span></div>
+        <figcaption><span class="viral">VIRAL</span><b>¿Pasan frío tus gallinas por la noche?</b>Publicado el 30 de noviembre.</figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="phone"><div class="screen">
+          <video src="reels/nidales.mp4" poster="reels/nidales.jpg" muted loop playsinline preload="none"></video>
+          <div class="island"></div>
+          <button class="sound" type="button">🔇 Activar sonido</button>
+        </div></div>
+        <div class="views">77 mil<small>reproducciones</small></div>
+        <div class="meta"><span>❤️ 2.150</span><span>💬 42</span><span>📤 589 compartidos</span></div>
+        <figcaption><span class="viral">VIRAL</span><b>¿Cuántos nidales necesitan tus gallinas?</b>Publicado el 26 de noviembre. Viene dentro del pack, entero, con todo su proyecto.</figcaption>
+      </figure>
+    </div>
+    <p class="small rv" style="text-align:center">Datos de Instagram a 13 de diciembre de 2026.</p>
+  </div>
+</section>
+
+<section id="hace">
+  <div class="wrap">
+    <div class="kick rv"><i></i>Lo que hace por ti</div>
+    <h2 class="rv">Todo el reel. <em>Sin tocarlo.</em></h2>
+    <p class="sub rv">No son plantillas ni vídeos de stock: cada reel se escribe, se dibuja y se anima para su tema, en tu ordenador.</p>
+    <div class="cards">
+      <div class="card rv"><div class="ico">✍️</div><b>Un guion que engancha</b><p>Empieza con una pregunta, da la sorpresa antes del segundo 15 y abre una pregunta nueva cada pocos segundos para que nadie se vaya.</p></div>
+      <div class="card rv"><div class="ico">🎙️</div><b>La voz que elijas</b><p>Con ElevenLabs: cualquier voz de su biblioteca, en el idioma que quieras, o la tuya clonada.</p></div>
+      <div class="card rv"><div class="ico">🎬</div><b>Animado de verdad</b><p>La cámara no se para y lo que dice la voz se ve pasar. Con tus propios personajes si los haces en Google Flow.</p></div>
+      <div class="card rv"><div class="ico">📲</div><b>Listo para subir</b><p>Subtítulos, efectos de sonido, la portada y el texto del post. Tú solo lo publicas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="kick rv"><i></i>Cómo funciona</div>
+    <h2 class="rv">Tres pasos. <em>Y a publicar.</em></h2>
+    <div class="steps">
+      <div class="step rv"><div class="num">1</div><h3>Descárgalo y ábrelo con Claude</h3><p>Descomprimes la carpeta y la abres en la app de Claude, en la pestaña Code. La página «Empieza aquí» te lo enseña paso a paso.</p></div>
+      <div class="step rv"><div class="num">2</div><h3>Escribe <code>configúrame</code></h3><p>Claude instala solo todo lo que hace falta, te abre una página para pegar tu clave de ElevenLabs y te pregunta tu idioma, tu voz y cómo quieres cerrar los vídeos.</p></div>
+      <div class="step rv"><div class="num">3</div><h3>Pide tu vídeo</h3><p>«Hazme un vídeo sobre por qué el cielo es azul». Te enseña el guion antes de seguir y luego te entrega el reel terminado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="necesitas">
+  <div class="wrap">
+    <div class="kick rv"><i></i>Qué necesitas</div>
+    <h2 class="rv">Lo que pones <em>tú.</em></h2>
+    <p class="sub rv">El pack es el sistema. Las herramientas de IA se contratan aparte, con tu cuenta, y las cancelas cuando quieras.</p>
+    <ul class="need">
+      <li class="rv"><b>Claude, plan de pago</b><span>desde unos 20 € al mes</span><p>Es quien hace el vídeo. Hace falta un plan con la app de escritorio y Claude Code (Pro o superior).</p></li>
+      <li class="rv"><b>ElevenLabs</b><span>desde unos 5 € al mes</span><p>La voz. El plan gratis vale para probar, pero no deja usar la voz en vídeos comerciales ni monetizados.</p></li>
+      <li class="rv"><b>Google Flow</b><span>opcional · se puede empezar gratis</span><p>Para crear tus propios fondos y personajes, con el estilo de tu marca. El pack trae la guía para pedírselos.</p></li>
+      <li class="rv"><b>Un ordenador Mac o Windows</b><span>el que ya tienes</span><p>Todo se hace en tu ordenador. Mientras trabaja, déjalo encendido: un vídeo puede tardar alrededor de una hora.</p></li>
+    </ul>
+    <p class="small rv">Precios orientativos de cada servicio en diciembre de 2026. Compruébalos en su web antes de contratar.</p>
+  </div>
+</section>
+
+<section id="comprar">
+  <div class="wrap">
+    <div class="buy rv">
+      <div class="img" role="img" aria-label="Portada del reel de los nidales, hecho con Fábrica de Reels IA"></div>
+      <div class="info">
+        <div class="kick"><i></i>Fábrica de Reels IA</div>
+        <h2 style="font-size:clamp(34px,4vw,52px)">Tu próximo reel, <em>sin grabarlo.</em></h2>
+        <div class="price"><b>24,90 €</b><span style="color:var(--dim)">pago único · IVA incluido · precio de lanzamiento</span></div>
+        <ul class="list">
+          <li>El sistema completo: el método, las guías y el motor que dibuja y anima</li>
+          <li>2 reels de @misgallinasencasa enteros (el de los nidales, viral, y otro más), con su guion y su proyecto</li>
+          <li>30 efectos de sonido y 16 fuentes libres</li>
+          <li>Guía para crear tus personajes y fondos con Google Flow</li>
+          <li>Página «Empieza aquí» paso a paso, en español</li>
+          <li>Vídeos ilimitados, con uso comercial: para ti o para tus clientes</li>
+        </ul>
+        <a class="btn btn-buy buylink" id="buy" href="#comprar" style="width:100%;font-size:18px;padding:19px">Comprar ahora · 24,90 €</a>
+        <div class="secure"><span>🔒 Pago seguro con Stripe</span><span>Tarjeta · Apple Pay · Google Pay</span><span>Descarga al momento</span></div>
+        <div class="excl">✦ No está en el Pack Completo de DaVinci. Solo se consigue aquí.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div style="text-align:center"><div class="kick"><i></i>Preguntas</div><h2>Antes de comprar</h2></div>
+    <div class="faq">
+      <details><summary>¿Tengo que saber programar o editar?</summary><p>No. Le hablas a Claude como a una persona y él hace todo el trabajo. Si algo falla en tu ordenador, lo arregla él.</p></details>
+      <details><summary>¿Vale para cualquier tema?</summary><p>Sí. Funciona con cualquier tema que se pueda explicar: tu negocio, tu oficio, ciencia, historia, consejos... Los ejemplos son de gallinas, pero el sistema no sabe nada de gallinas.</p></details>
+      <details><summary>¿En qué idioma salen los vídeos?</summary><p>En el que elijas, siempre que ElevenLabs lo hable. Las guías y la página de inicio están en español.</p></details>
+      <details><summary>¿Cuánto tarda un vídeo?</summary><p>Alrededor de una hora, porque investiga, dibuja y revisa el vídeo solo. Tú solo apruebas el guion y miras el resultado.</p></details>
+      <details><summary>¿Tengo que pagar algo más?</summary><p>El pack se paga una vez. Aparte, necesitas tu plan de Claude y de ElevenLabs (mira «Qué necesitas»). Google Flow es opcional.</p></details>
+      <details><summary>¿Funciona en Windows?</summary><p>Sí, en Mac y en Windows. En Windows, los personajes que crees en Google Flow se piden sobre un fondo liso para poder recortarlos. La guía te explica cómo.</p></details>
+      <details><summary>¿Cómo lo recibo?</summary><p>Al pagar se abre la página de descarga, con un enlace solo para ti que funciona durante 48 horas. Si necesitas volver a descargarlo, escríbeme por Instagram a @manu.cyg.</p></details>
+      <details><summary>¿Lleva actualizaciones?</summary><p>No. Se entrega tal cual, completo y funcionando.</p></details>
+      <details><summary>¿Puedo usarlo para vídeos de clientes?</summary><p>Sí, en todos tus vídeos, personales y comerciales. Lo que no se puede es revender ni compartir el pack.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="Manu CYG">
+    <div><a href="index.html">Todos los packs</a><a href="licencia.html">Licencia</a><a href="legal.html">Aviso legal y privacidad</a><a href="https://instagram.com/manu.cyg" target="_blank" rel="noopener">Instagram</a></div>
+    <span>© 2026 Manu CYG · Claude, ElevenLabs y Google Flow son marcas de sus dueños; este pack no está afiliado a ellos.</span>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><span>Fábrica de Reels IA · <em>24,90 €</em></span><a class="btn btn-buy btn-sm buylink" href="#comprar">Comprar</a></div>
+
+<script>
+/* ===== Enlace de pago (Stripe): pon aquí el del producto «Fábrica de Reels IA» ===== */
+const BUY = "https://buy.stripe.com/28E3cx1T2axY9Xx6MW57W07";
+if (BUY.startsWith("http")) document.querySelectorAll(".buylink").forEach(a => a.href = BUY);
+
+/* ===== Vídeos: se reproducen al verse, en silencio; el botón activa el sonido de uno (y silencia los demás) ===== */
+const vids = [...document.querySelectorAll(".screen video")];
+const vo = new IntersectionObserver(es => es.forEach(x => { const v = x.target; if (x.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .4 });
+vids.forEach(v => vo.observe(v));
+document.querySelectorAll(".sound").forEach(b => b.addEventListener("click", () => {
+  const v = b.parentElement.querySelector("video"), activar = v.muted;
+  vids.forEach(o => { o.muted = true; o.parentElement.querySelector(".sound").classList.remove("on"); o.parentElement.querySelector(".sound").textContent = "🔇 Activar sonido"; });
+  if (activar) { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); b.classList.add("on"); b.textContent = "🔊 Sonido activado"; }
+}));
+
+/* ===== Aparición y barra fija ===== */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target) } }), { threshold: .12 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+const sticky = document.getElementById("sticky"), buy = document.getElementById("comprar");
+addEventListener("scroll", () => { const r = buy.getBoundingClientRect(); sticky.classList.toggle("on", scrollY > 700 && (r.top > innerHeight || r.bottom < 0)); }, { passive: true });
+</script>
+</body>
+</html>
