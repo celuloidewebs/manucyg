@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" data-sin-aviso>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gracias por tu compra · Fábrica de Reels IA</title>
+<link rel="icon" href="img/favicon.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0604;color:#e6ddd6;font:17px/1.6 Inter,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+h1{font-size:32px;margin:0 0 10px}p{color:#a2958b;margin:0 0 22px}
+a{display:inline-block;background:#d9a074;color:#1a0f08;border-radius:999px;padding:13px 22px;font-weight:600;text-decoration:none}
+</style>
+<script src="cookies.js"></script>
+</head>
+<body>
+<main>
+  <h1>¡Gracias por tu compra!</h1>
+  <p>Te llevo a tu descarga…</p>
+  <a id="ir" href="#">Ir a mi descarga</a>
+</main>
+<script>
+/* Después de pagar, Stripe trae aquí con ?session_id=cs_... ; se apunta la venta (si hay permiso de cookies)
+   y se sigue a la página de descarga de siempre, con el mismo session_id. */
+var DESCARGA = "https://script.google.com/macros/s/AKfycbyEkZeWiypsuYrLISZVYbq07PZysRJLk_Ga7n7yhh9lc8Mi-22Bk99XKQ2oHq0ifZyXfA/exec";
+var sid = new URLSearchParams(location.search).get("session_id") || "";
+var destino = DESCARGA + (sid ? "?session_id=" + encodeURIComponent(sid) : "");
+document.getElementById("ir").href = destino;
+
+var espera = 300;
+if (/^cs_/.test(sid)) {
+  var ya = false;
+  try { ya = localStorage.getItem("mc-venta-" + sid) === "1"; } catch (e) {}
+  if (!ya && window.mcTrack("Purchase", { value: 24.90, currency: "EUR", content_name: "Fábrica de Reels IA" }, { eventID: sid })) {
+    try { localStorage.setItem("mc-venta-" + sid, "1"); } catch (e) {}
+    espera = 1500; // tiempo para que Meta reciba la venta
+  }
+}
+setTimeout(function () { location.replace(destino); }, espera);
+</script>
+</body>
+</html>

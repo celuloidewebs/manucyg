@@ -141,6 +141,7 @@ footer a{margin-right:18px}footer a:hover{color:#fff}
 }
 @media (max-width:520px){.cards{grid-template-columns:1fr}.sticky span{display:none}.need li{grid-template-columns:1fr}}
 </style>
+<script src="cookies.js" defer></script>
 </head>
 <body>
 
@@ -303,7 +304,7 @@ footer a{margin-right:18px}footer a:hover{color:#fff}
 <footer>
   <div class="wrap">
     <img src="img/logo.png" alt="Manu CYG">
-    <div><a href="index.html">Todos los packs</a><a href="licencia.html">Licencia</a><a href="legal.html">Aviso legal y privacidad</a><a href="https://instagram.com/manu.cyg" target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href="index.html">Todos los packs</a><a href="licencia.html">Licencia</a><a href="legal.html">Aviso legal y privacidad</a><a href="#" data-cookies>Cookies</a><a href="https://instagram.com/manu.cyg" target="_blank" rel="noopener">Instagram</a></div>
     <span>© 2026 Manu CYG · Claude, ElevenLabs y Google Flow son marcas de sus dueños; este pack no está afiliado a ellos.</span>
   </div>
 </footer>
@@ -312,6 +313,7 @@ footer a{margin-right:18px}footer a:hover{color:#fff}
 
 <script>
 /* ===== Enlace de pago (Stripe): pon aquí el del producto «Fábrica de Reels IA» ===== */
+window.mcProducto = { nombre: "Fábrica de Reels IA", valor: 24.90 };
 const BUY = "https://buy.stripe.com/28E3cx1T2axY9Xx6MW57W07";
 if (BUY.startsWith("http")) document.querySelectorAll(".buylink").forEach(a => a.href = BUY);
 
